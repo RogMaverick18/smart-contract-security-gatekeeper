@@ -1,0 +1,39 @@
+# Exact Pinned Reproducible Environment (Python 3.12.6)
+# Core Data & ML
+numpy==2.5.2
+pandas==3.1.0
+scipy==1.18.1
+scikit-learn==1.9.1
+
+# Gradient Boosting
+xgboost==2.1.4
+lightgbm==4.7.0
+catboost==1.2.10
+
+# Deep Learning (PyTorch) & Serialization
+torch==2.14.1
+joblib==1.6.0
+
+# On-Device Web Server & API
+fastapi==0.143.0
+uvicorn==0.54.0
+pydantic==2.14.1
+
+# Local EVM Blockchain & Solidity Toolchain
+web3==8.0.0
+eth-tester==0.14.0b1
+py-evm==0.12.1b1
+eth-account==0.14.0
+eth-abi==6.0.0
+eth-utils==6.0.0
+eth-typing==6.0.0
+py-solc-x==2.0.5
+hexbytes==2.0.0
+rlp==5.0.0
+
+# Visualization, System Monitoring & Reporting
+matplotlib==3.11.2
+psutil==7.2.2
+requests==2.34.2
+seaborn==0.13.2
+tabulate==0.10.0

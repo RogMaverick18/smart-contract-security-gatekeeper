@@ -1,0 +1,153 @@
+{
+  "model_architecture": "CAL-CSNet (A1b (Unweighted Ensemble + Platt + Post-Hoc Bayes tau*))",
+  "dataset": "DIVE Benchmark (22,330 Smart Contracts; 14,514 Train / 3,350 Val / 4,466 Test)",
+  "feature_dimension": 210,
+  "excluded_leakage_columns": [
+    "contractID",
+    "timeStamp"
+  ],
+  "calibrator_type": "platt",
+  "promoted_variant": "A1b (Unweighted Ensemble + Platt + Post-Hoc Bayes tau*)",
+  "training_weighting": "unweighted (post-hoc Bayes cost-sensitive thresholding tau*(lambda)=1/(1+lambda))",
+  "cost_sensitive_reference": {
+    "xgb_lgb_pos_weight_cap": 40.0,
+    "pos_weights": {
+      "Reentrancy": 1.0,
+      "Access_Control": 1.0,
+      "Arithmetic": 1.3398,
+      "Unchecked_Low_Level_Calls": 2.7797,
+      "Denial_of_Service": 4.9096,
+      "Bad_Randomness": 34.4,
+      "Front_Running": 35.6515,
+      "Time_Manipulation": 2.5288
+    },
+    "effective_sample_beta": 0.999,
+    "effective_sample_weights_deep_net": {
+      "Reentrancy": 0.6581,
+      "Access_Control": 0.6577,
+      "Arithmetic": 0.659,
+      "Unchecked_Low_Level_Calls": 0.6721,
+      "Denial_of_Service": 0.7193,
+      "Bad_Randomness": 1.9546,
+      "Front_Running": 2.0105,
+      "Time_Manipulation": 0.6686
+    },
+    "note": "A1b (unweighted base + Platt + tau*) outperformed training-time pw_c A4b on F1, PR-AUC, MCC, ECE, and Brier."
+  },
+  "optimal_thresholds": {
+    "Reentrancy": 0.4952,
+    "Access_Control": 0.4467,
+    "Arithmetic": 0.4564,
+    "Unchecked_Low_Level_Calls": 0.4564,
+    "Denial_of_Service": 0.4176,
+    "Bad_Randomness": 0.3594,
+    "Front_Running": 0.2236,
+    "Time_Manipulation": 0.5436
+  },
+  "optimal_thresholds_isotonic_ablation": {
+    "Reentrancy": 0.4467,
+    "Access_Control": 0.4855,
+    "Arithmetic": 0.3885,
+    "Unchecked_Low_Level_Calls": 0.437,
+    "Denial_of_Service": 0.3497,
+    "Bad_Randomness": 0.3012,
+    "Front_Running": 0.2527,
+    "Time_Manipulation": 0.4467
+  },
+  "vulnerability_classes": [
+    "Reentrancy",
+    "Access_Control",
+    "Arithmetic",
+    "Unchecked_Low_Level_Calls",
+    "Denial_of_Service",
+    "Bad_Randomness",
+    "Front_Running",
+    "Time_Manipulation"
+  ],
+  "top_feature_importances_gain_share": {
+    "Reentrancy": {
+      "Payable Functions": 0.337688,
+      "GAS_Distribution": 0.059548,
+      "CALL_Distribution": 0.048757,
+      "Logic Contracts": 0.041277,
+      "STATICCALL_Distribution": 0.037692
+    },
+    "Access_Control": {
+      "StateVariablesTotal": 0.254734,
+      "nSLOC": 0.117428,
+      "Logic Contracts": 0.068969,
+      "SLT_Distribution": 0.045709,
+      "Interfaces": 0.021694
+    },
+    "Arithmetic": {
+      "View Functions": 0.230669,
+      "PublicStateVariables": 0.02692,
+      "Pure Functions": 0.024341,
+      "DUP3_Distribution": 0.019339,
+      "CALLVALUE_Distribution": 0.01854
+    },
+    "Unchecked_Low_Level_Calls": {
+      "Internal Functions": 0.29219,
+      "Low-Level Calls": 0.032093,
+      "External Functions": 0.02875,
+      "GAS_Distribution": 0.024385,
+      "DelegateCall": 0.024025
+    },
+    "Denial_of_Service": {
+      "Payable Functions": 0.072387,
+      "SELFBALANCE_Distribution": 0.06878,
+      "EXTCODESIZE_Distribution": 0.055425,
+      "View Functions": 0.029738,
+      "FallbackExists": 0.029345
+    },
+    "Bad_Randomness": {
+      "NUMBER_Distribution": 0.11452,
+      "NoOfConstantFunctions": 0.04823,
+      "MOD_Distribution": 0.026899,
+      "Transfers ETH": 0.024245,
+      "PublicStateVariables": 0.020882
+    },
+    "Front_Running": {
+      "BALANCE_Distribution": 0.169882,
+      "Transfers ETH": 0.042307,
+      "avg_PayablePerFunction": 0.031068,
+      "JUMP_Distribution": 0.018793,
+      "CALLVALUE_Distribution": 0.015088
+    },
+    "Time_Manipulation": {
+      "TIMESTAMP_Distribution": 0.296716,
+      "Arithmetic Operation count": 0.025571,
+      "NoOfUniqueInputTypes": 0.025121,
+      "PUSH0_Distribution": 0.023695,
+      "PublicStateVariables": 0.023256
+    }
+  },
+  "calibration": {
+    "method": "Platt / Logistic Scaling on Validation Logits (n=3,350)",
+    "brier_score_calibrated": 0.0446,
+    "expected_calibration_error_weighted": 0.0086,
+    "expected_calibration_error_unweighted": 0.0415
+  },
+  "performance_f1": {
+    "Reentrancy": 0.9353,
+    "Access_Control": 0.9691,
+    "Arithmetic": 0.8343,
+    "Unchecked_Low_Level_Calls": 0.9148,
+    "Denial_of_Service": 0.7417,
+    "Bad_Randomness": 0.7107,
+    "Front_Running": 0.5382,
+    "Time_Manipulation": 0.8869,
+    "Macro_Average": 0.8164
+  },
+  "performance_pr_auc": {
+    "Reentrancy": 0.982,
+    "Access_Control": 0.9947,
+    "Arithmetic": 0.9265,
+    "Unchecked_Low_Level_Calls": 0.9733,
+    "Denial_of_Service": 0.8246,
+    "Bad_Randomness": 0.7044,
+    "Front_Running": 0.5764,
+    "Time_Manipulation": 0.9569,
+    "Macro_Average": 0.8673
+  }
+}
