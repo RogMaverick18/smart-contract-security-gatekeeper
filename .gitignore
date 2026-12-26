@@ -22,7 +22,7 @@ slither_venv/
 # Node / frontend tooling
 node_modules/
 
-# Archives & large raw third-party benchmark datasets (keep manifest.{json,csv} tracked explicitly)
+# Archives & large raw third-party benchmark datasets (nested upstream git repos)
 *.zip
 benchmarks/results/extracted_cache/
 benchmarks/datasets/*

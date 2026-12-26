@@ -12,7 +12,6 @@ On-device **CAL-CSNet** smart contract vulnerability detection (210-D pre-deploy
 ├── kaggle/                    # Archived legacy 212-D prototype notebook (DIVE zips excluded)
 ├── benchmarks/                # Benchmark, Slither, TreeSHAP, calibration, OOD, latency, gas & concurrency scripts
 │   ├── contracts/benign_suite/ # 20 clean Solidity 0.8.20 production patterns (Exp 5)
-│   ├── datasets/*/manifest.*  # SHA-256-merged dataset manifests (raw third-party .sol repos excluded)
 │   └── results/               # Frozen CSV, JSON, Markdown, and LaTeX tables
 └── .gitignore
 ```
@@ -30,5 +29,5 @@ Then open `http://localhost:8000` to interact with the Live Security Gate & Atta
 - Run `python benchmarks/reproduce_all.py --quick` for fast smoke verification, or `--full` for the full pipeline including `Exp 1–5`.
 
 ## Notes
-- Raw third-party benchmark datasets (`benchmarks/datasets/*/` except `manifest.{json,csv}`), `benchmarks/results/extracted_cache/`, `kaggle/*.zip`, virtual environments, and `.env` files are excluded via `.gitignore`.
+- Raw third-party benchmark datasets (`benchmarks/datasets/`, nested upstream git repos), `benchmarks/results/extracted_cache/`, `kaggle/*.zip`, virtual environments, and `.env` files are excluded via `.gitignore`.
 - Upstream `not_so_smart_contracts` carries an AGPL-3.0 license and is linked rather than re-hosted.
