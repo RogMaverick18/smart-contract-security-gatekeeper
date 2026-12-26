@@ -5,7 +5,7 @@
 - **Compilation Audit:** **992 / 997 (99.5%)** contracts compiled via `solcx` across all 5 external benchmarks.
 - **Missing-Label Policy:** Uncovered (`null`) DASP labels are strictly masked out prior to all metric calculations and loss/threshold optimization.
 - **0-Negative Isolation:** Single-class all-positive subsets (`VeriSmart Access_Control` `104/0`, `ESC Time_Manipulation` `11/0`, and `6/7` `NSSC` classes) are isolated into a dedicated **Recall-Only Sensitivity** table so 0-negative classes never artificially force 100% precision or inflate Macro-Precision/F1.
-- **Protocol B Seeds & Calibration Guards:** Multi-seed `StratifiedGroupKFold` / `GroupKFold` over `contract_group` across seeds `[42, 101, 2026]`. `StandardScaler` and base models are fit strictly on `train_sub`; `Isotonic`, `Platt / Logistic`, `Temperature Scaling`, and `tau*` are fit strictly on `val_sub`; test folds remain completely unseen.
+- **Protocol B Seeds & Calibration Guards:** Multi-seed `StratifiedGroupKFold` / `GroupKFold` over SHA-256-merged `contract_group` (`49` unique SolidiFI base groups across `400` files; `4` duplicate VeriSmart CVE pairs merged, all `Arithmetic: None`) across seeds `[42, 101, 2026]`. `StandardScaler` and base models are fit strictly on `train_sub`; `Isotonic`, `Platt / Logistic`, `Temperature Scaling`, and `tau*` are fit strictly on `val_sub`; test folds remain completely unseen.
 
 ### Compilation Summary Across External Benchmarks
 
@@ -235,28 +235,28 @@ Mean +/- std across 3 random seeds (`[42, 101, 2026]`) using identical contract-
 
 | Model / Calibration Regime | Macro-F1 (%) | PR-AUC (%) | Prec (%) | Rec (%) | Spec (%) | Bal-Acc (%) | Macro-MCC | ECE (W) | Brier |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Logistic_Regression | 93.63 +/- 0.30 | 97.00 +/- 0.90 | 91.84 +/- 0.33 | 95.72 +/- 0.68 | 98.55 +/- 0.04 | 97.14 +/- 0.32 | 0.9265 +/- 0.0036 | 0.0189 +/- 0.0001 | 0.0141 +/- 0.0003 |
-| Random_Forest | 95.26 +/- 0.20 | 98.89 +/- 0.29 | 98.92 +/- 0.39 | 91.89 +/- 0.08 | 99.81 +/- 0.06 | 95.85 +/- 0.07 | 0.9459 +/- 0.0026 | 0.0953 +/- 0.0009 | 0.0235 +/- 0.0002 |
-| Linear_SVM | 57.78 +/- 1.11 | 91.67 +/- 0.24 | 100.00 +/- 0.00 | 45.78 +/- 1.02 | 100.00 +/- 0.00 | 72.89 +/- 0.51 | 0.6179 +/- 0.0083 | 0.0784 +/- 0.0037 | 0.0533 +/- 0.0011 |
-| XGBoost | 91.88 +/- 0.90 | 97.26 +/- 0.34 | 91.73 +/- 1.57 | 92.22 +/- 0.44 | 98.62 +/- 0.26 | 95.42 +/- 0.27 | 0.9064 +/- 0.0100 | 0.0168 +/- 0.0006 | 0.0174 +/- 0.0011 |
-| LightGBM | 89.74 +/- 1.20 | 97.62 +/- 0.30 | 88.45 +/- 3.30 | 91.61 +/- 1.46 | 97.98 +/- 0.69 | 94.79 +/- 0.43 | 0.8823 +/- 0.0136 | 0.0268 +/- 0.0045 | 0.0250 +/- 0.0032 |
-| DeepResidualMultiLabelNet | 94.56 +/- 0.63 | 98.18 +/- 0.40 | 95.92 +/- 0.86 | 93.33 +/- 0.83 | 99.33 +/- 0.16 | 96.33 +/- 0.42 | 0.9368 +/- 0.0073 | 0.0126 +/- 0.0018 | 0.0124 +/- 0.0020 |
-| XGBoost (Cost-Sens., Platt + tau*) | 90.95 +/- 1.24 | 95.12 +/- 0.94 | 91.85 +/- 0.48 | 90.22 +/- 2.25 | 98.60 +/- 0.20 | 94.41 +/- 1.12 | 0.8955 +/- 0.0137 | 0.0182 +/- 0.0020 | 0.0183 +/- 0.0022 |
-| LightGBM (Cost-Sens., Platt + tau*) | 90.48 +/- 1.28 | 93.72 +/- 0.23 | 89.73 +/- 3.29 | 91.61 +/- 2.52 | 98.21 +/- 0.65 | 94.91 +/- 1.09 | 0.8904 +/- 0.0153 | 0.0221 +/- 0.0031 | 0.0227 +/- 0.0024 |
-| XGBoost (Unweighted, Platt + tau*) | 91.54 +/- 1.48 | 94.94 +/- 0.66 | 92.42 +/- 1.76 | 90.89 +/- 1.34 | 98.67 +/- 0.35 | 94.78 +/- 0.75 | 0.9025 +/- 0.0166 | 0.0176 +/- 0.0020 | 0.0180 +/- 0.0021 |
-| LightGBM (Unweighted, Platt + tau*) | 92.44 +/- 1.39 | 95.27 +/- 1.21 | 92.64 +/- 0.96 | 92.33 +/- 1.84 | 98.71 +/- 0.15 | 95.52 +/- 0.99 | 0.9120 +/- 0.0160 | 0.0188 +/- 0.0019 | 0.0183 +/- 0.0026 |
-| DeepResidualMultiLabelNet (Unweighted) | 94.64 +/- 0.87 | 98.08 +/- 0.41 | 97.20 +/- 1.34 | 92.28 +/- 0.55 | 99.58 +/- 0.22 | 95.93 +/- 0.36 | 0.9383 +/- 0.0104 | 0.0131 +/- 0.0019 | 0.0125 +/- 0.0020 |
-| DeepResidualMultiLabelNet (Unweighted, Platt + tau*) | 92.82 +/- 1.15 | 97.30 +/- 0.54 | 93.55 +/- 2.11 | 92.56 +/- 0.64 | 98.72 +/- 0.44 | 95.64 +/- 0.25 | 0.9170 +/- 0.0122 | 0.0141 +/- 0.0035 | 0.0154 +/- 0.0017 |
-| CAL-CSNet (Unweighted, Platt, tau=0.5) | 93.60 +/- 0.68 | 97.53 +/- 0.41 | 93.81 +/- 0.62 | 93.56 +/- 1.57 | 98.89 +/- 0.14 | 96.22 +/- 0.74 | 0.9260 +/- 0.0077 | 0.0147 +/- 0.0002 | 0.0144 +/- 0.0008 |
-| CAL-CSNet (Unweighted, Platt + tau*) | 93.14 +/- 1.37 | 97.53 +/- 0.41 | 92.67 +/- 1.58 | 93.78 +/- 1.43 | 98.70 +/- 0.26 | 96.24 +/- 0.79 | 0.9206 +/- 0.0157 | 0.0147 +/- 0.0002 | 0.0144 +/- 0.0008 |
-| CAL-CSNet (Raw Ensemble, tau=0.5) | 94.43 +/- 0.21 | 98.59 +/- 0.18 | 95.23 +/- 1.26 | 93.78 +/- 1.23 | 99.20 +/- 0.19 | 96.49 +/- 0.53 | 0.9358 +/- 0.0027 | 0.0157 +/- 0.0033 | 0.0121 +/- 0.0003 |
-| CAL-CSNet (Raw Ensemble, tau*) | 94.37 +/- 0.47 | 98.59 +/- 0.18 | 94.92 +/- 0.71 | 93.89 +/- 1.42 | 99.17 +/- 0.10 | 96.53 +/- 0.67 | 0.9348 +/- 0.0054 | 0.0157 +/- 0.0033 | 0.0121 +/- 0.0003 |
-| CAL-CSNet (Isotonic, tau=0.5) | 93.31 +/- 0.68 | 94.66 +/- 0.80 | 92.54 +/- 2.40 | 94.33 +/- 1.31 | 98.67 +/- 0.46 | 96.50 +/- 0.43 | 0.9226 +/- 0.0072 | 0.0188 +/- 0.0014 | 0.0155 +/- 0.0013 |
-| CAL-CSNet (Proposed, Isotonic + tau*) | 93.34 +/- 0.71 | 94.66 +/- 0.80 | 92.54 +/- 2.41 | 94.39 +/- 1.26 | 98.67 +/- 0.46 | 96.53 +/- 0.41 | 0.9230 +/- 0.0077 | 0.0188 +/- 0.0014 | 0.0155 +/- 0.0013 |
-| CAL-CSNet (Platt, tau=0.5) | 92.48 +/- 0.58 | 97.89 +/- 0.45 | 92.76 +/- 2.84 | 92.56 +/- 1.86 | 98.70 +/- 0.52 | 95.63 +/- 0.68 | 0.9136 +/- 0.0067 | 0.0172 +/- 0.0037 | 0.0153 +/- 0.0012 |
-| CAL-CSNet (Platt, tau*) | 92.67 +/- 0.78 | 97.89 +/- 0.45 | 92.68 +/- 2.79 | 93.00 +/- 1.78 | 98.69 +/- 0.52 | 95.84 +/- 0.67 | 0.9157 +/- 0.0089 | 0.0172 +/- 0.0037 | 0.0153 +/- 0.0012 |
-| CAL-CSNet (TempScale, tau=0.5) | 94.43 +/- 0.21 | 96.18 +/- 1.65 | 95.23 +/- 1.26 | 93.78 +/- 1.23 | 99.20 +/- 0.19 | 96.49 +/- 0.53 | 0.9358 +/- 0.0027 | 0.0145 +/- 0.0003 | 0.0135 +/- 0.0008 |
-| CAL-CSNet (TempScale, tau*) | 94.37 +/- 0.47 | 96.18 +/- 1.65 | 94.92 +/- 0.71 | 93.89 +/- 1.42 | 99.17 +/- 0.10 | 96.53 +/- 0.67 | 0.9348 +/- 0.0054 | 0.0145 +/- 0.0003 | 0.0135 +/- 0.0008 |
+| Logistic_Regression | 93.86 +/- 0.46 | 97.61 +/- 0.86 | 92.34 +/- 0.50 | 95.61 +/- 0.42 | 98.69 +/- 0.13 | 97.15 +/- 0.27 | 0.9293 +/- 0.0055 | 0.0189 +/- 0.0008 | 0.0137 +/- 0.0007 |
+| Random_Forest | 95.27 +/- 0.65 | 98.96 +/- 0.32 | 99.09 +/- 0.74 | 91.78 +/- 0.70 | 99.87 +/- 0.10 | 95.82 +/- 0.38 | 0.9465 +/- 0.0076 | 0.0976 +/- 0.0023 | 0.0240 +/- 0.0007 |
+| Linear_SVM | 58.84 +/- 1.80 | 92.28 +/- 0.50 | 100.00 +/- 0.00 | 47.28 +/- 1.59 | 100.00 +/- 0.00 | 73.64 +/- 0.80 | 0.6269 +/- 0.0152 | 0.0793 +/- 0.0048 | 0.0529 +/- 0.0013 |
+| XGBoost | 91.85 +/- 1.31 | 97.18 +/- 0.27 | 91.25 +/- 1.76 | 92.61 +/- 0.82 | 98.58 +/- 0.27 | 95.60 +/- 0.54 | 0.9058 +/- 0.0148 | 0.0170 +/- 0.0005 | 0.0178 +/- 0.0021 |
+| LightGBM | 90.03 +/- 0.48 | 97.59 +/- 0.30 | 88.36 +/- 0.64 | 92.06 +/- 0.21 | 98.11 +/- 0.15 | 95.08 +/- 0.17 | 0.8852 +/- 0.0053 | 0.0268 +/- 0.0015 | 0.0254 +/- 0.0018 |
+| DeepResidualMultiLabelNet | 94.70 +/- 0.99 | 98.07 +/- 0.23 | 95.94 +/- 1.33 | 93.56 +/- 0.67 | 99.29 +/- 0.21 | 96.42 +/- 0.43 | 0.9380 +/- 0.0117 | 0.0120 +/- 0.0023 | 0.0119 +/- 0.0019 |
+| XGBoost (Cost-Sens., Platt + tau*) | 91.33 +/- 0.85 | 96.15 +/- 0.81 | 91.53 +/- 2.41 | 91.44 +/- 0.98 | 98.59 +/- 0.48 | 95.02 +/- 0.26 | 0.9004 +/- 0.0091 | 0.0186 +/- 0.0019 | 0.0177 +/- 0.0023 |
+| LightGBM (Cost-Sens., Platt + tau*) | 91.44 +/- 0.47 | 93.24 +/- 1.13 | 90.86 +/- 0.22 | 92.28 +/- 0.68 | 98.50 +/- 0.08 | 95.39 +/- 0.38 | 0.9015 +/- 0.0055 | 0.0202 +/- 0.0019 | 0.0203 +/- 0.0005 |
+| XGBoost (Unweighted, Platt + tau*) | 91.95 +/- 1.41 | 95.91 +/- 0.85 | 91.86 +/- 1.51 | 92.22 +/- 1.37 | 98.63 +/- 0.21 | 95.43 +/- 0.76 | 0.9070 +/- 0.0161 | 0.0170 +/- 0.0028 | 0.0171 +/- 0.0027 |
+| LightGBM (Unweighted, Platt + tau*) | 92.54 +/- 0.18 | 96.69 +/- 0.32 | 91.92 +/- 0.88 | 93.50 +/- 1.22 | 98.60 +/- 0.26 | 96.05 +/- 0.48 | 0.9141 +/- 0.0016 | 0.0164 +/- 0.0014 | 0.0153 +/- 0.0012 |
+| DeepResidualMultiLabelNet (Unweighted) | 94.91 +/- 0.89 | 98.18 +/- 0.23 | 98.09 +/- 0.97 | 92.00 +/- 0.89 | 99.68 +/- 0.12 | 95.84 +/- 0.50 | 0.9416 +/- 0.0105 | 0.0126 +/- 0.0019 | 0.0119 +/- 0.0018 |
+| DeepResidualMultiLabelNet (Unweighted, Platt + tau*) | 93.12 +/- 0.31 | 97.35 +/- 0.58 | 94.22 +/- 1.21 | 92.28 +/- 0.79 | 98.92 +/- 0.24 | 95.60 +/- 0.28 | 0.9201 +/- 0.0035 | 0.0126 +/- 0.0002 | 0.0139 +/- 0.0009 |
+| CAL-CSNet (Unweighted, Platt, tau=0.5) | 93.70 +/- 1.07 | 98.16 +/- 0.45 | 95.21 +/- 1.48 | 92.39 +/- 0.67 | 99.20 +/- 0.17 | 95.79 +/- 0.42 | 0.9275 +/- 0.0121 | 0.0150 +/- 0.0017 | 0.0130 +/- 0.0023 |
+| CAL-CSNet (Unweighted, Platt + tau*) | 93.14 +/- 0.57 | 98.16 +/- 0.45 | 93.82 +/- 0.59 | 92.67 +/- 0.68 | 98.93 +/- 0.05 | 95.80 +/- 0.32 | 0.9209 +/- 0.0064 | 0.0150 +/- 0.0017 | 0.0130 +/- 0.0023 |
+| CAL-CSNet (Raw Ensemble, tau=0.5) | 95.08 +/- 0.34 | 98.63 +/- 0.23 | 96.22 +/- 0.25 | 94.06 +/- 0.61 | 99.38 +/- 0.07 | 96.72 +/- 0.32 | 0.9430 +/- 0.0040 | 0.0158 +/- 0.0012 | 0.0120 +/- 0.0006 |
+| CAL-CSNet (Raw Ensemble, tau*) | 94.34 +/- 0.52 | 98.63 +/- 0.23 | 95.14 +/- 0.39 | 93.67 +/- 0.83 | 99.24 +/- 0.08 | 96.46 +/- 0.42 | 0.9347 +/- 0.0060 | 0.0158 +/- 0.0012 | 0.0120 +/- 0.0006 |
+| CAL-CSNet (Isotonic, tau=0.5) | 92.39 +/- 0.56 | 92.72 +/- 0.84 | 91.75 +/- 1.64 | 93.39 +/- 0.57 | 98.63 +/- 0.31 | 96.01 +/- 0.13 | 0.9127 +/- 0.0063 | 0.0191 +/- 0.0021 | 0.0174 +/- 0.0015 |
+| CAL-CSNet (Proposed, Isotonic + tau*) | 92.39 +/- 0.51 | 92.72 +/- 0.84 | 91.70 +/- 1.62 | 93.44 +/- 0.64 | 98.61 +/- 0.31 | 96.03 +/- 0.17 | 0.9127 +/- 0.0057 | 0.0191 +/- 0.0021 | 0.0174 +/- 0.0015 |
+| CAL-CSNet (Platt, tau=0.5) | 91.82 +/- 0.34 | 98.02 +/- 0.34 | 93.17 +/- 0.11 | 90.78 +/- 0.61 | 98.90 +/- 0.03 | 94.84 +/- 0.29 | 0.9062 +/- 0.0037 | 0.0163 +/- 0.0023 | 0.0161 +/- 0.0005 |
+| CAL-CSNet (Platt, tau*) | 91.34 +/- 0.12 | 98.02 +/- 0.34 | 91.65 +/- 0.98 | 91.39 +/- 0.83 | 98.63 +/- 0.21 | 95.01 +/- 0.31 | 0.9006 +/- 0.0017 | 0.0163 +/- 0.0023 | 0.0161 +/- 0.0005 |
+| CAL-CSNet (TempScale, tau=0.5) | 95.08 +/- 0.34 | 97.03 +/- 0.56 | 96.22 +/- 0.25 | 94.06 +/- 0.61 | 99.38 +/- 0.07 | 96.72 +/- 0.32 | 0.9430 +/- 0.0040 | 0.0137 +/- 0.0010 | 0.0124 +/- 0.0006 |
+| CAL-CSNet (TempScale, tau*) | 93.69 +/- 0.61 | 97.03 +/- 0.56 | 94.05 +/- 1.78 | 93.56 +/- 0.67 | 99.05 +/- 0.29 | 96.30 +/- 0.19 | 0.9275 +/- 0.0067 | 0.0137 +/- 0.0010 | 0.0124 +/- 0.0006 |
 
 ### VeriSmart CVE Arithmetic (Binary, 5-Fold StratifiedGroupCV) (`N=300`, `5-Fold`)
 
@@ -294,9 +294,9 @@ Mean +/- std across 3 random seeds (`[42, 101, 2026]`) using identical contract-
 | SmartBugs-Curated (8-Class) | 50 | 44.60 +/- 1.24 | 44.33 +/- 2.18 | 0.3941 +/- 0.0135 | 0.0778 +/- 0.0032 | 0.0794 |
 | SmartBugs-Curated (8-Class) | 100 | 50.40 +/- 0.82 | 54.74 +/- 2.32 | 0.4658 +/- 0.0100 | 0.0315 +/- 0.0032 | 0.0498 |
 | SolidiFI-Benchmark (6-Class) | 0 | 28.80 +/- 0.00 | 31.10 +/- 0.00 | 0.1859 +/- 0.0000 | 0.4083 +/- 0.0000 | 0.3593 |
-| SolidiFI-Benchmark (6-Class) | 20 | 52.89 +/- 1.07 | 51.07 +/- 2.40 | 0.4505 +/- 0.0153 | 0.1098 +/- 0.0353 | 0.1263 |
-| SolidiFI-Benchmark (6-Class) | 50 | 82.71 +/- 2.50 | 91.48 +/- 2.98 | 0.8031 +/- 0.0266 | 0.0344 +/- 0.0021 | 0.0324 |
-| SolidiFI-Benchmark (6-Class) | 100 | 88.98 +/- 0.20 | 96.65 +/- 0.22 | 0.8733 +/- 0.0018 | 0.0197 +/- 0.0009 | 0.0179 |
+| SolidiFI-Benchmark (6-Class) | 20 | 50.33 +/- 0.69 | 48.58 +/- 5.00 | 0.4360 +/- 0.0127 | 0.1032 +/- 0.0285 | 0.1242 |
+| SolidiFI-Benchmark (6-Class) | 50 | 82.24 +/- 2.47 | 91.86 +/- 2.16 | 0.7949 +/- 0.0280 | 0.0345 +/- 0.0034 | 0.0343 |
+| SolidiFI-Benchmark (6-Class) | 100 | 90.25 +/- 1.65 | 96.94 +/- 0.21 | 0.8878 +/- 0.0194 | 0.0225 +/- 0.0007 | 0.0169 |
 
 ## 4. Isolated Local Slither Static-Analysis Baseline on SmartBugs-Curated (`N=143`)
 
@@ -321,6 +321,7 @@ Mean +/- std across 3 random seeds (`[42, 101, 2026]`) using identical contract-
 | Policy | `delta` | Esc. Contracts (%) | Mean Latency (ms, Formula) | Macro-F1 (%) | Macro-Prec (%) | Macro-Rec (%) | Macro-MCC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `slither_only` | -- | 100.0% | 1266.2 | 35.13 +/- 0.00 | 29.70% | 49.71% | 0.3175 |
+| `cal_csnet_a1b_only` | 0.00 | 0.0% | 17.2 | 38.87 +/- 1.96 | 37.58% | 51.90% | 0.3279 |
 | `cal_csnet_only` | 0.00 | 0.0% | 17.2 | 40.60 +/- 3.29 | 38.35% | 56.76% | 0.3501 |
 | `hybrid_or_merge` | 0.005 | 13.8% | 191.4 | 40.64 +/- 3.16 | 38.34% | 56.89% | 0.3505 |
 | `hybrid_defer_slither` | 0.005 | 13.8% | 191.4 | 41.26 +/- 3.52 | 38.90% | 56.89% | 0.3584 |
@@ -459,13 +460,15 @@ Mean +/- std across 3 random seeds (`[42, 101, 2026]`) using identical contract-
 
 ### 5.4 Blind Spot A1: Adversarial Semantics-Preserving Evasion Robustness (`N=32` Contracts)
 
-| Transform | Compiled | CAL Block / Evasion | Selective (`MANUAL_REVIEW` Esc.) Block / Evasion | Full 2-Tier (`OR`) Block / Evasion |
+| Transform | Compiled | CAL Block / Evasion | Selective Uncertainty-Band Esc. Block / Evasion | Full 2-Tier (`OR`) Block / Evasion |
 | :--- | :---: | ---: | ---: | ---: |
 | `Baseline` | 32/32 | 93.75% / 0.00% (0/30) | (3.1% Slither) 93.75% / 0.00% (0/30) | 93.75% / 0.00% (0/30) |
 | `T1_DeadViewPure` | 32/32 | 84.38% / 10.00% (3/30) | (3.1% Slither) 87.50% / 6.67% (2/30) | 90.62% / 3.33% (1/30) |
 | `T2_DummyStateVars` | 32/32 | 96.88% / 3.33% (1/30) | (9.4% Slither) 100.00% / 0.00% (0/30) | 100.00% / 0.00% (0/30) |
 | `T3_OptimizerToggle` | 32/32 | 93.75% / 3.33% (1/30) | (9.4% Slither) 93.75% / 3.33% (1/30) | 93.75% / 3.33% (1/30) |
 | `T4_CombinedEvasion` | 32/32 | 90.62% / 6.67% (2/30) | (15.6% Slither) 93.75% / 3.33% (1/30) | 93.75% / 3.33% (1/30) |
+
+- **Selective Uncertainty-Band Trigger Rule:** Calls isolated Slither when `tier == "MANUAL_REVIEW"` (`max_ratio >= 0.70`) or `tier == "ALLOW"` with `max_ratio >= 0.50` or `min_tau_dist <= 0.15`.
 
 ## 6. Contextual Literature Comparison (`Comparable_Same_Split = False`)
 
@@ -478,7 +481,7 @@ Mean +/- std across 3 random seeds (`[42, 101, 2026]`) using identical contract-
 | TMF-Net | Wang et al., Information Fusion (2025) | ESC / VSC / SmartBugs (binary/per-type) | 75.43% | 72.88% | **No (`Comparable_Same_Split = False`)** |
 | CPGNet | Liang et al., Blockchain: Research & Applications (2026) | ESC / VSC (isolated binary CPG tasks) | 78.10% | 71.53% | **No (`Comparable_Same_Split = False`)** |
 | **CAL-CSNet (Platt, tau*)** | Ours (210-D Controlled CV) | SmartBugs-Curated (8-class Protocol B) | 83.93 +/- 2.21% | 24.57 +/- 10.92% | **Yes (Controlled In-Domain)** |
-| **CAL-CSNet (Platt, tau*)** | Ours (210-D Controlled CV) | SolidiFI-Benchmark (6-class GroupCV Protocol B) | 95.62 +/- 0.48% | 91.49 +/- 1.87% | **Yes (Controlled In-Domain)** |
+| **CAL-CSNet (Platt, tau*)** | Ours (210-D Controlled CV) | SolidiFI-Benchmark (6-class GroupCV Protocol B) | 93.15 +/- 0.93% | 88.41 +/- 4.57% | **Yes (Controlled In-Domain)** |
 
 ## 7. Diagnostic & Hardening Experiments (`Exp 1 - Exp 5`)
 
@@ -530,10 +533,10 @@ Mean +/- std across 3 random seeds (`[42, 101, 2026]`) using identical contract-
 | SmartBugs (143) | CAL-CSNet Ensemble (tau=0.5) | 36.57 +/- 1.59 | 35.43 +/- 1.94 | +1.14 pts | 45.34% | 47.80% | 0.3462 | 0.3284 | 0.0400 | 0.0383 | **A1b** |
 | SmartBugs (143) | XGBoost | 37.96 +/- 2.25 | 38.16 +/- 1.39 | -0.20 pts | 42.86% | 44.18% | 0.3167 | 0.3200 | 0.0368 | 0.0386 | **A4b** |
 | SmartBugs (143) | LightGBM | 36.10 +/- 2.93 | 36.30 +/- 1.64 | -0.20 pts | 40.07% | 40.87% | 0.2917 | 0.2952 | 0.0422 | 0.0452 | **A4b** |
-| SolidiFI (400) | CAL-CSNet Ensemble | 93.14 +/- 1.37 | 92.67 +/- 0.78 | +0.48 pts | 97.53% | 97.89% | 0.9206 | 0.9157 | 0.0147 | 0.0172 | **A1b** |
-| SolidiFI (400) | CAL-CSNet Ensemble (tau=0.5) | 93.60 +/- 0.68 | 92.48 +/- 0.58 | +1.12 pts | 97.53% | 97.89% | 0.9260 | 0.9136 | 0.0147 | 0.0172 | **A1b** |
-| SolidiFI (400) | XGBoost | 91.54 +/- 1.48 | 90.95 +/- 1.24 | +0.59 pts | 94.94% | 95.12% | 0.9025 | 0.8955 | 0.0176 | 0.0182 | **A1b** |
-| SolidiFI (400) | LightGBM | 92.44 +/- 1.39 | 90.48 +/- 1.28 | +1.95 pts | 95.27% | 93.72% | 0.9120 | 0.8904 | 0.0188 | 0.0221 | **A1b** |
+| SolidiFI (400) | CAL-CSNet Ensemble | 93.14 +/- 0.57 | 91.34 +/- 0.12 | +1.80 pts | 98.16% | 98.02% | 0.9209 | 0.9006 | 0.0150 | 0.0163 | **A1b** |
+| SolidiFI (400) | CAL-CSNet Ensemble (tau=0.5) | 93.70 +/- 1.07 | 91.82 +/- 0.34 | +1.88 pts | 98.16% | 98.02% | 0.9275 | 0.9062 | 0.0150 | 0.0163 | **A1b** |
+| SolidiFI (400) | XGBoost | 91.95 +/- 1.41 | 91.33 +/- 0.85 | +0.62 pts | 95.91% | 96.15% | 0.9070 | 0.9004 | 0.0170 | 0.0186 | **A1b** |
+| SolidiFI (400) | LightGBM | 92.54 +/- 0.18 | 91.44 +/- 0.47 | +1.10 pts | 96.69% | 93.24% | 0.9141 | 0.9015 | 0.0164 | 0.0202 | **A1b** |
 | VeriSmart (300) | CAL-CSNet Ensemble | 88.55 +/- 0.67 | 88.55 +/- 0.67 | +0.00 pts | 90.45% | 90.45% | 0.0681 | 0.0681 | 0.0463 | 0.0463 | **Tie** |
 | VeriSmart (300) | CAL-CSNet Ensemble (tau=0.5) | 88.90 +/- 0.42 | 88.90 +/- 0.42 | +0.00 pts | 90.45% | 90.45% | 0.0912 | 0.0912 | 0.0463 | 0.0463 | **Tie** |
 | VeriSmart (300) | XGBoost | 88.07 +/- 0.93 | 88.07 +/- 0.93 | +0.00 pts | 89.82% | 89.82% | 0.0774 | 0.0774 | 0.0598 | 0.0598 | **Tie** |

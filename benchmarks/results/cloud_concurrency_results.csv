@@ -1,0 +1,9 @@
+regime,concurrency,requests,succeeded,errors,error_rate_pct,wall_sec,throughput_contracts_per_sec,mean_ms,p50_ms,p95_ms,p99_ms,baseline_rss_mb,peak_rss_mb
+Full Compile + Audit + Py-EVM Gate,1,16,16,0,0.0,3.79,4.22,236.63,227.05,297.24,308.69,474.18,475.45
+Full Compile + Audit + Py-EVM Gate,4,16,16,0,0.0,2.9392,5.44,700.72,720.3,860.57,887.84,475.41,478.5
+Full Compile + Audit + Py-EVM Gate,8,16,16,0,0.0,2.5077,6.38,1080.81,1096.76,1496.68,1602.01,478.2,486.82
+Full Compile + Audit + Py-EVM Gate,16,32,32,0,0.0,5.2156,6.14,2209.86,2269.41,3163.2,3369.65,486.25,500.95
+ML Inference + Platt Calib + EIP-712 Sign,1,64,64,0,0.0,1.546,41.4,24.09,23.44,26.56,30.27,499.83,500.26
+ML Inference + Platt Calib + EIP-712 Sign,4,64,64,0,0.0,1.3114,48.8,81.16,79.86,98.65,107.83,500.26,504.08
+ML Inference + Platt Calib + EIP-712 Sign,8,64,64,0,0.0,1.3954,45.87,170.27,155.18,355.56,393.44,503.79,512.77
+ML Inference + Platt Calib + EIP-712 Sign,16,128,128,0,0.0,2.8011,45.7,341.41,243.78,937.96,1301.83,512.43,529.41

@@ -1,0 +1,674 @@
+{
+  "bundle_path": "bc project/model_weights/cal_csnet_ondevice.pkl",
+  "input_dim": 212,
+  "contractID_index": 0,
+  "timeStamp_index": 1,
+  "per_class": {
+    "Reentrancy": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 17,
+          "gain_raw": 28.849782943725586,
+          "gain_share": 0.007194840316355136,
+          "split_count": 100,
+          "split_share": 0.028312570781426953
+        },
+        "timeStamp": {
+          "rank_gain": 33,
+          "gain_raw": 19.220134735107422,
+          "gain_share": 0.004793304703458914,
+          "split_count": 95,
+          "split_share": 0.026896942242355604
+        },
+        "combined_leakage_gain_share": 0.01198814501981405,
+        "combined_leakage_split_share": 0.05520951302378256,
+        "top5_by_gain": [
+          {
+            "feature": "Payable Functions",
+            "gain_share": 0.32708
+          },
+          {
+            "feature": "STATICCALL_Distribution",
+            "gain_share": 0.040417
+          },
+          {
+            "feature": "Complex. Score",
+            "gain_share": 0.036003
+          },
+          {
+            "feature": "NoOfUniqueOutputTypes",
+            "gain_share": 0.031932
+          },
+          {
+            "feature": "GAS_Distribution",
+            "gain_share": 0.030535
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 6,
+          "gain_raw": 2872.158433396369,
+          "gain_share": 0.025696590149402163,
+          "split_count": 97,
+          "split_share": 0.029956763434218655
+        },
+        "timeStamp": {
+          "rank_gain": 7,
+          "gain_raw": 1743.3538907170296,
+          "gain_share": 0.0155974161780994,
+          "split_count": 69,
+          "split_share": 0.02130945027794935
+        },
+        "combined_leakage_gain_share": 0.04129400632750156,
+        "combined_leakage_split_share": 0.05126621371216801,
+        "top5_by_gain": [
+          {
+            "feature": "Payable Functions",
+            "gain_share": 0.340745
+          },
+          {
+            "feature": "GAS_Distribution",
+            "gain_share": 0.080565
+          },
+          {
+            "feature": "CALL_Distribution",
+            "gain_share": 0.075578
+          },
+          {
+            "feature": "Logic Contracts",
+            "gain_share": 0.0581
+          },
+          {
+            "feature": "STATICCALL_Distribution",
+            "gain_share": 0.033007
+          }
+        ]
+      }
+    },
+    "Access_Control": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 34,
+          "gain_raw": 12.582036018371582,
+          "gain_share": 0.004907733765713642,
+          "split_count": 73,
+          "split_share": 0.02117169373549884
+        },
+        "timeStamp": {
+          "rank_gain": 22,
+          "gain_raw": 15.475062370300293,
+          "gain_share": 0.006036184128733464,
+          "split_count": 119,
+          "split_share": 0.03451276102088167
+        },
+        "combined_leakage_gain_share": 0.010943917894447106,
+        "combined_leakage_split_share": 0.05568445475638051,
+        "top5_by_gain": [
+          {
+            "feature": "StateVariablesTotal",
+            "gain_share": 0.128489
+          },
+          {
+            "feature": "nSLOC",
+            "gain_share": 0.113637
+          },
+          {
+            "feature": "Logic Contracts",
+            "gain_share": 0.073836
+          },
+          {
+            "feature": "SLT_Distribution",
+            "gain_share": 0.038142
+          },
+          {
+            "feature": "Transfers ETH",
+            "gain_share": 0.027714
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 14,
+          "gain_raw": 850.5608403682709,
+          "gain_share": 0.009142587170431978,
+          "split_count": 60,
+          "split_share": 0.01892744479495268
+        },
+        "timeStamp": {
+          "rank_gain": 6,
+          "gain_raw": 2025.9288975000381,
+          "gain_share": 0.021776492247716932,
+          "split_count": 109,
+          "split_share": 0.03438485804416404
+        },
+        "combined_leakage_gain_share": 0.03091907941814891,
+        "combined_leakage_split_share": 0.05331230283911672,
+        "top5_by_gain": [
+          {
+            "feature": "StateVariablesTotal",
+            "gain_share": 0.378509
+          },
+          {
+            "feature": "nSLOC",
+            "gain_share": 0.096347
+          },
+          {
+            "feature": "Logic Contracts",
+            "gain_share": 0.080308
+          },
+          {
+            "feature": "SLT_Distribution",
+            "gain_share": 0.047185
+          },
+          {
+            "feature": "Public Functions",
+            "gain_share": 0.024491
+          }
+        ]
+      }
+    },
+    "Arithmetic": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 151,
+          "gain_raw": 8.1210298538208,
+          "gain_share": 0.002024746323722319,
+          "split_count": 31,
+          "split_share": 0.007852077001013171
+        },
+        "timeStamp": {
+          "rank_gain": 28,
+          "gain_raw": 26.85370445251465,
+          "gain_share": 0.00669520249860597,
+          "split_count": 175,
+          "split_share": 0.044326241134751775
+        },
+        "combined_leakage_gain_share": 0.008719948822328289,
+        "combined_leakage_split_share": 0.05217831813576494,
+        "top5_by_gain": [
+          {
+            "feature": "View Functions",
+            "gain_share": 0.173671
+          },
+          {
+            "feature": "noOfOpcodes",
+            "gain_share": 0.043335
+          },
+          {
+            "feature": "PublicStateVariables",
+            "gain_share": 0.024019
+          },
+          {
+            "feature": "Uses Assembly",
+            "gain_share": 0.023089
+          },
+          {
+            "feature": "avg_PayablePerFunction",
+            "gain_share": 0.015154
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 89,
+          "gain_raw": 251.8660204410553,
+          "gain_share": 0.0024816128750044,
+          "split_count": 30,
+          "split_share": 0.008573878250928837
+        },
+        "timeStamp": {
+          "rank_gain": 2,
+          "gain_raw": 4551.983879566193,
+          "gain_share": 0.044850281044511234,
+          "split_count": 145,
+          "split_share": 0.04144041154615605
+        },
+        "combined_leakage_gain_share": 0.04733189391951563,
+        "combined_leakage_split_share": 0.05001428979708489,
+        "top5_by_gain": [
+          {
+            "feature": "View Functions",
+            "gain_share": 0.249235
+          },
+          {
+            "feature": "timeStamp",
+            "gain_share": 0.04485
+          },
+          {
+            "feature": "Pure Functions",
+            "gain_share": 0.040443
+          },
+          {
+            "feature": "PublicStateVariables",
+            "gain_share": 0.030155
+          },
+          {
+            "feature": "DUP3_Distribution",
+            "gain_share": 0.026695
+          }
+        ]
+      }
+    },
+    "Unchecked_Low_Level_Calls": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 40,
+          "gain_raw": 36.206111907958984,
+          "gain_share": 0.005837030047235898,
+          "split_count": 78,
+          "split_share": 0.025448613376835235
+        },
+        "timeStamp": {
+          "rank_gain": 18,
+          "gain_raw": 52.14658737182617,
+          "gain_share": 0.008406900970862078,
+          "split_count": 56,
+          "split_share": 0.01827079934747145
+        },
+        "combined_leakage_gain_share": 0.014243931018097976,
+        "combined_leakage_split_share": 0.04371941272430668,
+        "top5_by_gain": [
+          {
+            "feature": "Internal Functions",
+            "gain_share": 0.234826
+          },
+          {
+            "feature": "GASLIMIT_Distribution",
+            "gain_share": 0.040311
+          },
+          {
+            "feature": "External Functions",
+            "gain_share": 0.035601
+          },
+          {
+            "feature": "GAS_Distribution",
+            "gain_share": 0.019459
+          },
+          {
+            "feature": "nLines",
+            "gain_share": 0.015933
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 10,
+          "gain_raw": 2987.5502083228307,
+          "gain_share": 0.01811560282489954,
+          "split_count": 73,
+          "split_share": 0.0226497052435619
+        },
+        "timeStamp": {
+          "rank_gain": 14,
+          "gain_raw": 2398.478037283756,
+          "gain_share": 0.01454364696085535,
+          "split_count": 49,
+          "split_share": 0.01520322680732237
+        },
+        "combined_leakage_gain_share": 0.03265924978575489,
+        "combined_leakage_split_share": 0.03785293205088427,
+        "top5_by_gain": [
+          {
+            "feature": "Internal Functions",
+            "gain_share": 0.24469
+          },
+          {
+            "feature": "View Functions",
+            "gain_share": 0.097156
+          },
+          {
+            "feature": "GAS_Distribution",
+            "gain_share": 0.053008
+          },
+          {
+            "feature": "Low-Level Calls",
+            "gain_share": 0.041078
+          },
+          {
+            "feature": "CALL_Distribution",
+            "gain_share": 0.029779
+          }
+        ]
+      }
+    },
+    "Denial_of_Service": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 30,
+          "gain_raw": 35.697227478027344,
+          "gain_share": 0.0061053358457729,
+          "split_count": 80,
+          "split_share": 0.020958868221116058
+        },
+        "timeStamp": {
+          "rank_gain": 46,
+          "gain_raw": 28.359947204589844,
+          "gain_share": 0.004850432778259495,
+          "split_count": 68,
+          "split_share": 0.017815037987948652
+        },
+        "combined_leakage_gain_share": 0.010955768624032396,
+        "combined_leakage_split_share": 0.03877390620906471,
+        "top5_by_gain": [
+          {
+            "feature": "SELFBALANCE_Distribution",
+            "gain_share": 0.079426
+          },
+          {
+            "feature": "Payable Functions",
+            "gain_share": 0.066962
+          },
+          {
+            "feature": "View Functions",
+            "gain_share": 0.037603
+          },
+          {
+            "feature": "EXTCODESIZE_Distribution",
+            "gain_share": 0.032749
+          },
+          {
+            "feature": "Complex. Score",
+            "gain_share": 0.022741
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 10,
+          "gain_raw": 2913.415442302823,
+          "gain_share": 0.01834069025619784,
+          "split_count": 50,
+          "split_share": 0.01504664459825459
+        },
+        "timeStamp": {
+          "rank_gain": 15,
+          "gain_raw": 1958.0849365144968,
+          "gain_share": 0.012326642055399116,
+          "split_count": 57,
+          "split_share": 0.017153174842010233
+        },
+        "combined_leakage_gain_share": 0.030667332311596955,
+        "combined_leakage_split_share": 0.03219981944026482,
+        "top5_by_gain": [
+          {
+            "feature": "Payable Functions",
+            "gain_share": 0.134058
+          },
+          {
+            "feature": "SELFBALANCE_Distribution",
+            "gain_share": 0.090901
+          },
+          {
+            "feature": "Complex. Score",
+            "gain_share": 0.071017
+          },
+          {
+            "feature": "EXTCODESIZE_Distribution",
+            "gain_share": 0.068469
+          },
+          {
+            "feature": "avg_FunctionLength",
+            "gain_share": 0.033532
+          }
+        ]
+      }
+    },
+    "Bad_Randomness": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 135,
+          "gain_raw": 17.375202178955078,
+          "gain_share": 0.0019697333754946714,
+          "split_count": 36,
+          "split_share": 0.011211460604173155
+        },
+        "timeStamp": {
+          "rank_gain": 101,
+          "gain_raw": 24.946945190429688,
+          "gain_share": 0.002828101224499292,
+          "split_count": 37,
+          "split_share": 0.011522890065400186
+        },
+        "combined_leakage_gain_share": 0.004797834599993963,
+        "combined_leakage_split_share": 0.02273435066957334,
+        "top5_by_gain": [
+          {
+            "feature": "SLT_Distribution",
+            "gain_share": 0.045903
+          },
+          {
+            "feature": "nSLOC",
+            "gain_share": 0.042254
+          },
+          {
+            "feature": "NUMBER_Distribution",
+            "gain_share": 0.040216
+          },
+          {
+            "feature": "LOG3_Distribution",
+            "gain_share": 0.034795
+          },
+          {
+            "feature": "Complex. Score",
+            "gain_share": 0.028199
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 118,
+          "gain_raw": 193.08632115274668,
+          "gain_share": 0.0006899238099874261,
+          "split_count": 17,
+          "split_share": 0.0049620548744892
+        },
+        "timeStamp": {
+          "rank_gain": 37,
+          "gain_raw": 1191.218453594949,
+          "gain_share": 0.00425638631014886,
+          "split_count": 35,
+          "split_share": 0.010215995329830706
+        },
+        "combined_leakage_gain_share": 0.004946310120136286,
+        "combined_leakage_split_share": 0.015178050204319907,
+        "top5_by_gain": [
+          {
+            "feature": "NUMBER_Distribution",
+            "gain_share": 0.275784
+          },
+          {
+            "feature": "LOG3_Distribution",
+            "gain_share": 0.109462
+          },
+          {
+            "feature": "MOD_Distribution",
+            "gain_share": 0.084088
+          },
+          {
+            "feature": "StateVariablesTotal",
+            "gain_share": 0.081718
+          },
+          {
+            "feature": "Complex. Score",
+            "gain_share": 0.028357
+          }
+        ]
+      }
+    },
+    "Front_Running": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 74,
+          "gain_raw": 31.401124954223633,
+          "gain_share": 0.0038031652847710447,
+          "split_count": 29,
+          "split_share": 0.010724852071005916
+        },
+        "timeStamp": {
+          "rank_gain": 8,
+          "gain_raw": 162.41397094726562,
+          "gain_share": 0.019670861377384226,
+          "split_count": 52,
+          "split_share": 0.019230769230769232
+        },
+        "combined_leakage_gain_share": 0.02347402666215527,
+        "combined_leakage_split_share": 0.029955621301775148,
+        "top5_by_gain": [
+          {
+            "feature": "BALANCE_Distribution",
+            "gain_share": 0.085497
+          },
+          {
+            "feature": "avg_PayablePerFunction",
+            "gain_share": 0.079497
+          },
+          {
+            "feature": "Transfers ETH",
+            "gain_share": 0.04477
+          },
+          {
+            "feature": "SHL_Distribution",
+            "gain_share": 0.025481
+          },
+          {
+            "feature": "Interfaces",
+            "gain_share": 0.021539
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 20,
+          "gain_raw": 1298.007814913988,
+          "gain_share": 0.004444884333664315,
+          "split_count": 26,
+          "split_share": 0.007859733978234583
+        },
+        "timeStamp": {
+          "rank_gain": 5,
+          "gain_raw": 10428.426557697356,
+          "gain_share": 0.03571099441658556,
+          "split_count": 36,
+          "split_share": 0.010882708585247884
+        },
+        "combined_leakage_gain_share": 0.040155878750249875,
+        "combined_leakage_split_share": 0.018742442563482467,
+        "top5_by_gain": [
+          {
+            "feature": "BALANCE_Distribution",
+            "gain_share": 0.424094
+          },
+          {
+            "feature": "avg_PayablePerFunction",
+            "gain_share": 0.102959
+          },
+          {
+            "feature": "CALL_Distribution",
+            "gain_share": 0.050353
+          },
+          {
+            "feature": "Transfers ETH",
+            "gain_share": 0.042677
+          },
+          {
+            "feature": "timeStamp",
+            "gain_share": 0.035711
+          }
+        ]
+      }
+    },
+    "Time_Manipulation": {
+      "xgboost": {
+        "contractID": {
+          "rank_gain": 67,
+          "gain_raw": 13.362521171569824,
+          "gain_share": 0.0037191073258508733,
+          "split_count": 62,
+          "split_share": 0.016095534787123573
+        },
+        "timeStamp": {
+          "rank_gain": 9,
+          "gain_raw": 62.284542083740234,
+          "gain_share": 0.01733526882963898,
+          "split_count": 191,
+          "split_share": 0.049584631360332296
+        },
+        "combined_leakage_gain_share": 0.021054376155489853,
+        "combined_leakage_split_share": 0.06568016614745587,
+        "top5_by_gain": [
+          {
+            "feature": "TIMESTAMP_Distribution",
+            "gain_share": 0.083171
+          },
+          {
+            "feature": "Pure Functions",
+            "gain_share": 0.038796
+          },
+          {
+            "feature": "Environmental Information Operation count",
+            "gain_share": 0.038613
+          },
+          {
+            "feature": "Duplication Operation count",
+            "gain_share": 0.037275
+          },
+          {
+            "feature": "NoOfUniqueInputTypes",
+            "gain_share": 0.031445
+          }
+        ]
+      },
+      "lightgbm": {
+        "contractID": {
+          "rank_gain": 20,
+          "gain_raw": 864.3003697134554,
+          "gain_share": 0.00538037698096043,
+          "split_count": 49,
+          "split_share": 0.01384180790960452
+        },
+        "timeStamp": {
+          "rank_gain": 2,
+          "gain_raw": 11344.511123657227,
+          "gain_share": 0.07062098854615895,
+          "split_count": 180,
+          "split_share": 0.05084745762711865
+        },
+        "combined_leakage_gain_share": 0.07600136552711938,
+        "combined_leakage_split_share": 0.06468926553672316,
+        "top5_by_gain": [
+          {
+            "feature": "TIMESTAMP_Distribution",
+            "gain_share": 0.498102
+          },
+          {
+            "feature": "timeStamp",
+            "gain_share": 0.070621
+          },
+          {
+            "feature": "PublicStateVariables",
+            "gain_share": 0.024723
+          },
+          {
+            "feature": "StateVariablesTotal",
+            "gain_share": 0.022987
+          },
+          {
+            "feature": "Private Functions",
+            "gain_share": 0.019797
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "mean_xgb_gain_rank_contractID": 68.5,
+    "mean_xgb_gain_rank_timeStamp": 33.125,
+    "mean_lgb_gain_rank_contractID": 35.875,
+    "mean_lgb_gain_rank_timeStamp": 11.0,
+    "mean_xgb_combined_leakage_gain_share": 0.013272243599544863,
+    "mean_lgb_combined_leakage_gain_share": 0.037996889520002936,
+    "mean_xgb_combined_leakage_split_share": 0.045491967871012964,
+    "mean_lgb_combined_leakage_split_share": 0.04040691451800553
+  }
+}

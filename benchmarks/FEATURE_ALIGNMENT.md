@@ -1,28 +1,28 @@
-# DIVE 212-D Feature Alignment & Compiler Pipeline
+# DIVE 210-D Feature Alignment & Compiler Pipeline
 
-This document specifies how `bc project/benchmarks/feature_extractor.py` aligns external `.sol` contracts to the exact **212-dimensional numeric feature vector** expected by `bc project/model_weights/cal_csnet_ondevice.pkl` (`bundle["numeric_features"]` and `bundle["scaler"]`), without any `class_prototypes` or keyword-label shortcuts.
+This document specifies how `bc project/benchmarks/feature_extractor.py` aligns external `.sol` contracts to the exact **210-dimensional strictly pre-deployment numeric feature vector** expected by `bc project/model_weights/cal_csnet_ondevice.pkl` (`bundle["numeric_features"]`, `bundle["scaler"]`, `calibrator_type="platt"`, variant `A1b`), without any `class_prototypes` or keyword-label shortcuts.
 
 ---
 
-## 1. DIVE Schema Reconciliation (222 CSV Columns -> 212 Model Features)
+## 1. DIVE Schema Reconciliation (222 CSV Columns -> 210 Model Features)
 
-In `bc project/kaggle/DIVE_Preprocessed_Data.zip` (`PRE_ProcessedData.csv`, 22,330 rows x 222 columns), the training notebook (`Reliable_SmartContract_Vulnerability_Detection.ipynb`, Cell 10) filters out non-numeric strings and columns whose names contain `"compiler"`, `"solc"`, `"version"`, `"family"`, `"cluster"`, `"address"`, `"hash"`, or `"name"`:
+In `bc project/kaggle/DIVE_Preprocessed_Data.zip` (`PRE_ProcessedData.csv`, 22,330 rows x 222 columns), the canonical 210-D retraining suite (`run_dive_210_suite.py`) excludes the 10 non-numeric/hash/address metadata columns **plus** the 2 scrape-leakage columns (`contractID`, `timeStamp`):
 
-| Excluded Column (10) | Reason Excluded by Notebook |
+| Excluded Column (12) | Reason Excluded |
 | --- | --- |
 | `CompilerVersion`, `EVMVersion`, `LicenseType`, `Experimental Features`, `mostFrequentOpcode` | Non-numeric string columns |
 | `Uses Hash Functions`, `BLOBHASH_Distribution`, `BLOCKHASH_Distribution`, `EXTCODEHASH_Distribution` | Matched `"hash"` filter in `meta_cols` |
 | `ADDRESS_Distribution` | Matched `"address"` filter in `meta_cols` |
+| `contractID`, `timeStamp` | Scrape index / deployment timestamp (removed in 210-D schema to eliminate leakage) |
 
-This yields the exact **212 numeric features** stored in `bundle["numeric_features"]`, standardized via `bundle["scaler"]` (`StandardScaler`) and clipped to `[-10.0, 10.0]` after `np.nan_to_num(..., nan=0.0, posinf=10.0, neginf=-10.0)`.
+This yields the exact **210 numeric features** (`2` Compiler/Optimizer + `30` Source/AST + `15` ABI + `163` Bytecode Summary & Opcodes) stored in `bundle["numeric_features"]`, standardized via `bundle["scaler"]` (`StandardScaler`) and clipped to `[-10.0, 10.0]` after `np.nan_to_num(..., nan=0.0, posinf=10.0, neginf=-10.0)`.
 
 ---
 
 ## 2. Exact Feature Group Extraction & Verification
 
-### 2.1 Dataset / Compiler Metadata (4 features)
-- `contractID`, `timeStamp`: **Unrecoverable from raw `.sol` source** (Etherscan scrape index and block timestamp). Both are neutrally imputed to `bundle["scaler"].mean_` so their standardized z-score is exactly `0.0`.
-- `OptimizationUsed`, `Runs`: Set to the actual `solcx` settings used during compilation (`enabled=True`, `runs=200`), matching the DIVE dataset medians (`OptimizationUsed=1`, `Runs=200`).
+### 2.1 Compiler / Optimizer Metadata (2 features)
+- `OptimizationUsed`, `Runs`: Set to the actual `solcx` settings used during compilation (`enabled=True`, `runs=200`), matching the DIVE dataset medians (`OptimizationUsed=1`, `Runs=200`). (`contractID` and `timeStamp` are **not** present in the 210-D schema.)
 
 ### 2.2 Source & AST Structural Metrics (30 features)
 - **Line counts** (`Lines`, `nLines`, `nSLOC`, `Comment Lines`): Computed via a comment-aware lexer stripping `//` and `/* ... */` comments while respecting string literals.
@@ -43,6 +43,7 @@ Creation bytecode (`evm.bytecode.object`) is disassembled byte-by-byte across th
 - `noOfOpcodes`, `noOfUniqueOpcodes`, `uniqueOpcodesRatio` (`(noOfUniqueOpcodes / noOfOpcodes) * 100`, verified to `5e-9` in DIVE), `opcodeLength` (`sum(len(op) + 9)`, verified $R^2 = 0.999999999$ in DIVE).
 - **13 Operation Category Counts** (`Arithmetic`, `Duplication`, `Bitwise Logic`, `Stop`, `System`, `Stack, Memory, Storage, and Flow`, `Logging`, `Push`, `Exchange`, `Comparison`, `KECCAK256`, `Environmental Information`, `Block Information`): Exact 150-opcode partition verified with **max error `0.0`** across all 22,330 DIVE rows.
 - **146 `*_Distribution` columns**: `count(op) / noOfOpcodes`.
+- **CBOR Metadata Tail Caveat:** Trailing `solc` CBOR metadata bytes (which embed the source file's IPFS hash) are disassembled identically to DIVE's own toolchain; hence two byte-identical `.sol` files under different filenames (e.g., SolidiFI `22.sol` vs. `36.sol`) can show tiny trailing opcode differences (`4776` vs. `4778` opcodes). Grouping external CV splits by exact source SHA-256 prevents such pairs from leaking across folds.
 
 ---
 
@@ -73,8 +74,8 @@ The 5 uncompilable files across all 997 contracts (`parity_wallet_bug_1.sol` usi
 from feature_extractor import extract_features_for_contract, extract_dataset_matrix
 
 x_raw, x_scaled, meta = extract_features_for_contract("path/to/Contract.sol")
-# x_raw: (212,) float32, x_scaled: (212,) float32 clipped to [-10, 10]
+# x_raw: (210,) float32, x_scaled: (210,) float32 clipped to [-10, 10]
 
 X_raw, X_scaled, metadata_df = extract_dataset_matrix("path/to/manifest.json")
-# X_raw: (N, 212) float32, X_scaled: (N, 212) float32, metadata_df: DataFrame (N rows)
+# X_raw: (N, 210) float32, X_scaled: (N, 210) float32, metadata_df: DataFrame (N rows)
 ```

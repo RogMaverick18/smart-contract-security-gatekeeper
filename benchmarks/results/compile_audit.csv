@@ -1,0 +1,6 @@
+dataset,n_contracts,n_compiled,n_fallback,compile_rate_pct
+smartbugs_curated,143,142,1,99.3006993006993
+solidifi_benchmark,400,400,0,100.0
+verismart_benchmarks,412,412,0,100.0
+esc_gnnsc,28,27,1,96.42857142857143
+not_so_smart_contracts,14,11,3,78.57142857142857

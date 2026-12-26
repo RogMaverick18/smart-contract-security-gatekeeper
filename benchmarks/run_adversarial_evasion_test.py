@@ -573,8 +573,9 @@ def main() -> int:
         "",
         f"- **Corpus:** `{len(corpus)}` vulnerable contracts (8 Attack Lab harnesses + SmartBugs-Curated sample) | **Calibrator:** `{server.CALIBRATOR_TYPE}`",
         "- **Evasion Rate Definition:** Fraction of baseline-detected (`BLOCK` / fail-closed `MANUAL_REVIEW`) vulnerable contracts that bypass detection as `ALLOW` after semantics-preserving source/compiler perturbation.",
+        "- **Selective Uncertainty-Band Trigger Rule:** Invokes isolated Slither when `tier == \"MANUAL_REVIEW\"` (`max_ratio >= 0.70`) **or** `tier == \"ALLOW\"` with `max_ratio >= 0.50` or `min_tau_dist <= 0.15` (`blocked = cal_blocked or (selective_invoked and sl_blocked)`).",
         "",
-        "| Transform | N (Compiled) | CAL-CSNet Block / Evasion | Selective (`MANUAL_REVIEW` Esc. Rate) Block / Evasion | Full 2-Tier (`OR` Merge) Block / Evasion |",
+        "| Transform | N (Compiled) | CAL-CSNet Block / Evasion | Selective Uncertainty-Band Escalation (Rate) Block / Evasion | Full 2-Tier (`OR` Merge) Block / Evasion |",
         "|---|---:|---:|---:|---:|",
     ]
     for s in summary_rows:

@@ -1,6 +1,33 @@
-﻿__pycache__/
-*.pyc
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.slither_venv/
+slither_venv/
+
+# Secrets & local environment variables (e.g., future testnet RPC/keys)
+.env
+*.env
+!.env.example
+*.pem
+*.key
+
+# Node / frontend tooling
 node_modules/
+
+# Archives & large raw third-party benchmark datasets (keep manifest.{json,csv} tracked explicitly)
 *.zip
-benchmarks/datasets/
 benchmarks/results/extracted_cache/
+benchmarks/datasets/*
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

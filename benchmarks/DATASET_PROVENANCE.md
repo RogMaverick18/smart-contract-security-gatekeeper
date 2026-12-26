@@ -12,23 +12,23 @@ This document records the exact provenance, URLs, licensing, DASP class coverage
   - `bc project/kaggle/DIVE_Labels.zip` -> `Labels/DIVE_Labels.csv` (**22,330 contracts**, 9 columns: `contractID` + 8 DASP labels) and `Labels/Tool_Results.csv` (26,071 rows x 49 columns across MAIAN, Mythril, Semgrep, Slither, Solhint, VeriSmart).
   - `bc project/kaggle/DIVE_Preprocessed_Data.zip` -> `Preprocessed/PRE/PRE_ProcessedData.csv` (**222 columns**).
   - `bc project/model_weights/cal_csnet_ondevice.pkl` & `cal_csnet_weights.json`.
-- **Exact 8 DASP Target Classes & DIVE Positives (`n = 22,330`):**
+- **Exact 8 DASP Target Classes & DIVE Positives (`n = 22,330`, Canonical 210-D `A1b` Platt):**
 
-| Model / Manifest Key | `DIVE_Labels.csv` Column | Positives | Prevalence (%) | `cal_csnet` $\tau_c^*$ |
+| Model / Manifest Key | `DIVE_Labels.csv` Column | Positives | Prevalence (%) | `cal_csnet` $\tau_c^*$ (Platt) |
 | :--- | :--- | :---: | :---: | :---: |
-| `Reentrancy` | `Reentrancy` | 11,400 | 51.05% | 0.408 |
-| `Access_Control` | `Access Control` | 16,723 | 74.89% | 0.408 |
-| `Arithmetic` | `Arithmetic` | 9,542 | 42.73% | 0.427 |
-| `Unchecked_Low_Level_Calls` | `Unchecked Return Values` | 5,911 | 26.47% | 0.437 |
-| `Denial_of_Service` | `DoS` | 3,781 | 16.93% | 0.359 |
-| `Bad_Randomness` | `Bad Randomness` | 634 | 2.84% | 0.340 |
-| `Front_Running` | `Front Running` | 606 | 2.71% | 0.301 |
-| `Time_Manipulation` | `Time manipulation` | 6,322 | 28.31% | 0.427 |
+| `Reentrancy` | `Reentrancy` | 11,400 | 51.05% | 0.4952 |
+| `Access_Control` | `Access Control` | 16,723 | 74.89% | 0.4467 |
+| `Arithmetic` | `Arithmetic` | 9,542 | 42.73% | 0.4564 |
+| `Unchecked_Low_Level_Calls` | `Unchecked Return Values` | 5,911 | 26.47% | 0.4564 |
+| `Denial_of_Service` | `DoS` | 3,781 | 16.93% | 0.4176 |
+| `Bad_Randomness` | `Bad Randomness` | 634 | 2.84% | 0.3594 |
+| `Front_Running` | `Front Running` | 606 | 2.71% | 0.2236 |
+| `Time_Manipulation` | `Time manipulation` | 6,322 | 28.31% | 0.5436 |
 
-- **222 vs. 212 Feature Alignment (`cal_csnet_ondevice.pkl['numeric_features']`):**
+- **222 vs. 210 Feature Alignment (`cal_csnet_ondevice.pkl['numeric_features']`):**
   - `PRE_ProcessedData.csv` contains **222 columns**.
-  - `cal_csnet_ondevice.pkl` consumes **212 numeric features** (`input_dim = 212`), dropping **10 columns**:
-    `['CompilerVersion', 'EVMVersion', 'LicenseType', 'Experimental Features', 'Uses Hash Functions', 'mostFrequentOpcode', 'BLOBHASH_Distribution', 'ADDRESS_Distribution', 'BLOCKHASH_Distribution', 'EXTCODEHASH_Distribution']`.
+  - Canonical `cal_csnet_ondevice.pkl` (`A1b`: Unweighted 3-model ensemble + Platt/Logistic calibration + post-hoc Bayes $\tau^*(\lambda)$) consumes **210 strictly pre-deployment numeric features** (`input_dim = 210`), dropping **12 columns**:
+    the 10 non-numeric/hash/address metadata columns (`['CompilerVersion', 'EVMVersion', 'LicenseType', 'Experimental Features', 'Uses Hash Functions', 'mostFrequentOpcode', 'BLOBHASH_Distribution', 'ADDRESS_Distribution', 'BLOCKHASH_Distribution', 'EXTCODEHASH_Distribution']`) **plus** the 2 scrape-leakage columns **`['contractID', 'timeStamp']`**.
   - Note: DIVE's Kaggle zips contain preprocessed tabular features and multi-tool consensus labels, **not** raw `.sol` source files—motivating external `.sol` benchmarks for end-to-end compiler-backed evaluation.
 
 ---
@@ -96,7 +96,7 @@ All datasets are stored under `bc project/benchmarks/datasets/<dataset_name>/` a
   - `TOD` (1,336 bugs) -> `Front_Running` (`50 pos`)
   - `Timestamp-Dependency` (1,381 bugs) -> `Time_Manipulation` (`50 pos`)
   - `Denial_of_Service`, `Bad_Randomness` -> **Uncovered (`null`)**.
-- **Leakage Guard (`contract_group`):** Each base contract `i` (`1..50`) and its 7 injected derivatives (`buggy_i.sol`) share `contract_group = "solidifi_base_<i>"`. Protocol B **MUST** use `GroupKFold(groups=contract_group)` so base code templates never leak across train and test folds!
+- **Leakage Guard (`contract_group` + SHA-256 Merge):** Each base contract `i` (`1..50`) and its 7 injected derivatives (`buggy_i.sol`) share `contract_group = "solidifi_base_<i>"`. A byte-level SHA-256 audit identified **8 exact duplicate pairs** (`clean_contracts/22.sol == 36.sol` and all 7 corresponding `buggy_22.sol == buggy_36.sol` files, identical labels); all 16 files were merged into `contract_group = "solidifi_base_22_36"` (**49 unique groups, 392 unique SHA-256 source files across 400 indexed contracts**), eliminating cross-fold duplicate leakage in Protocol B `GroupKFold` and few-shot splits.
 - **Top Solidity Pragmas (for `@extractor`):** `^0.5.11` (80), `^0.5.0` (64), `>=0.4.22 <0.6.0` (48), `>=0.5.11` (40), `^0.5.1` (32), `^0.5.8` (16), `^0.5.10` (16), `^0.5.7` (16), `^0.5.2` (16). Predominantly `0.5.x`.
 
 ### 3.3 `verismart_benchmarks`
@@ -104,7 +104,7 @@ All datasets are stored under `bc project/benchmarks/datasets/<dataset_name>/` a
 - **Citation:** S. So, M. Lee, J. Park, H. Lee, and H. Oh, *"VERISMART: A Highly Precise Safety Verifier for Ethereum Smart Contracts"*, IEEE S&P 2020 (and Smartest, USENIX Security 2021).
 - **License:** MIT / Academic Research.
 - **Contract Count:** **412 labeled real-world `.sol` contracts**:
-  - **CVE Arithmetic Subset (`benchmarks/cve/` + `labels/cve_labels.csv`):** **308 non-duplicate contracts** audited strictly for `Arithmetic` (`242` `VALIDITY=O` positive, `58` `VALIDITY=X` verified negative/false-positive, `8` `NaN` unknown -> `null`). Note: 179 additional duplicate/unlabeled files in `benchmarks/cve/` (`cve-meta.csv`) are intentionally excluded from `manifest.json` to avoid duplicate leakage and unlabeled noise.
+  - **CVE Arithmetic Subset (`benchmarks/cve/` + `labels/cve_labels.csv`):** **308 indexed CVE rows** (`304` unique SHA-256 source files) audited for `Arithmetic` (`242` `VALIDITY=O` positive, `58` `VALIDITY=X` verified negative/false-positive, `8` `NaN` unknown -> `null`). A byte-level SHA-256 audit found 4 exact duplicate source pairs whose second copy carries `Arithmetic: null` (`2018-12078 == 2018-17050`, `2018-13188 == 2018-13202`, `2018-13225 == 2018-13779`, `2018-13232 == 2018-13782`); all 4 pairs are merged by SHA-256 into shared `contract_group` IDs in `manifest.{json,csv}`. All **`N = 300` labeled `Arithmetic` contracts** (`242` pos / `58` neg) evaluated in Protocol B have **300 unique SHA-256 source hashes**. Note: 179 additional duplicate/unlabeled files in `benchmarks/cve/` (`cve-meta.csv`) remain excluded from `manifest.json`.
   - **Leaking/Suicidal Access Control Subset (`benchmarks/leaking_suicidal/` + `labels/leaking_labels.csv`):** **104 contracts** audited strictly for `Access_Control` (Ether-leaking `LEAK` and/or kill-anyone `KA` suicidal flaws; all `104` are positive). Grouped via `contract_group = leak_<address_base>` to keep `_1/_2/_3` variants in the same fold.
   - Note: 25 unlabeled files under `benchmarks/zeus/` remain on disk for reference but are excluded from `manifest.json`.
 - **Top Solidity Pragmas (for `@extractor`):** `^0.4.16` (126), `^0.4.18` (57), `^0.4.2` (33), `^0.4.24` (20), `^0.4.19` (20), `^0.4.13` (18). All `0.4.x`.

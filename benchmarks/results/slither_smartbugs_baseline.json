@@ -1,0 +1,3925 @@
+{
+  "slither_exe": "slither (isolated venv)",
+  "dataset": "smartbugs_curated",
+  "n_total": 143,
+  "n_succeeded": 140,
+  "n_failed": 3,
+  "n_timeouts": 0,
+  "success_rate_pct": 97.9020979020979,
+  "detector_to_dasp_mapping": {
+    "Reentrancy": [
+      "reentrancy-eth",
+      "reentrancy-no-eth",
+      "reentrancy-benign",
+      "reentrancy-events",
+      "reentrancy-balance"
+    ],
+    "Access_Control": [
+      "suicidal",
+      "arbitrary-send-eth",
+      "arbitrary-send-erc20",
+      "arbitrary-send-erc20-permit",
+      "tx-origin",
+      "controlled-delegatecall",
+      "protected-vars",
+      "unprotected-upgrade"
+    ],
+    "Arithmetic": [
+      "divide-before-multiply",
+      "incorrect-exp",
+      "incorrect-unary"
+    ],
+    "Unchecked_Low_Level_Calls": [
+      "unchecked-lowlevel",
+      "unchecked-send",
+      "unchecked-transfer",
+      "unused-return"
+    ],
+    "Denial_of_Service": [
+      "calls-loop",
+      "msg-value-loop",
+      "delegatecall-loop",
+      "locked-ether",
+      "return-bomb",
+      "costly-loop"
+    ],
+    "Bad_Randomness": [
+      "weak-prng",
+      "gelato-unprotected-randomness"
+    ],
+    "Front_Running": [],
+    "Time_Manipulation": [
+      "timestamp"
+    ]
+  },
+  "latency_succeeded_single_run": {
+    "count": 140,
+    "mean_ms": 1307.4275914285213,
+    "std_ms": 286.9213024415794,
+    "median_ms": 1266.1530999994284,
+    "p95_ms": 1497.9653749998758,
+    "p99_ms": 2029.194057999626
+  },
+  "latency_all_final_attempt": {
+    "count": 143,
+    "mean_ms": 1383.1832300698566,
+    "std_ms": 590.3950877034297,
+    "median_ms": 1267.3314999992726,
+    "p95_ms": 1527.2242200015173,
+    "p99_ms": 4900.533869999565
+  },
+  "metrics_all_143": {
+    "macro": {
+      "macro_precision": 0.29697525035559147,
+      "macro_recall": 0.497143817204301,
+      "macro_f1": 0.3513411588411588,
+      "macro_mcc": 0.31746878371527537,
+      "micro_f1": 0.5932721712538226
+    },
+    "per_class": {
+      "Reentrancy": {
+        "n_covered": 143,
+        "positives": 31,
+        "predicted_positives": 39,
+        "tp": 29,
+        "fp": 10,
+        "fn": 2,
+        "tn": 102,
+        "precision": 0.7435897435897436,
+        "recall": 0.9354838709677419,
+        "f1": 0.8285714285714286,
+        "mcc": 0.7829120186065917
+      },
+      "Access_Control": {
+        "n_covered": 143,
+        "positives": 18,
+        "predicted_positives": 32,
+        "tp": 6,
+        "fp": 26,
+        "fn": 12,
+        "tn": 99,
+        "precision": 0.1875,
+        "recall": 0.3333333333333333,
+        "f1": 0.24,
+        "mcc": 0.0997519445948321
+      },
+      "Arithmetic": {
+        "n_covered": 143,
+        "positives": 15,
+        "predicted_positives": 3,
+        "tp": 0,
+        "fp": 3,
+        "fn": 15,
+        "tn": 125,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mcc": -0.05011148285857957
+      },
+      "Unchecked_Low_Level_Calls": {
+        "n_covered": 143,
+        "positives": 52,
+        "predicted_positives": 58,
+        "tp": 52,
+        "fp": 6,
+        "fn": 0,
+        "tn": 85,
+        "precision": 0.896551724137931,
+        "recall": 1.0,
+        "f1": 0.9454545454545454,
+        "mcc": 0.9151166175112985
+      },
+      "Denial_of_Service": {
+        "n_covered": 143,
+        "positives": 6,
+        "predicted_positives": 20,
+        "tp": 2,
+        "fp": 18,
+        "fn": 4,
+        "tn": 119,
+        "precision": 0.1,
+        "recall": 0.3333333333333333,
+        "f1": 0.15384615384615385,
+        "mcc": 0.11673595101006391
+      },
+      "Bad_Randomness": {
+        "n_covered": 143,
+        "positives": 8,
+        "predicted_positives": 13,
+        "tp": 3,
+        "fp": 10,
+        "fn": 5,
+        "tn": 125,
+        "precision": 0.23076923076923078,
+        "recall": 0.375,
+        "f1": 0.2857142857142857,
+        "mcc": 0.24056261216234406
+      },
+      "Front_Running": {
+        "n_covered": 143,
+        "positives": 4,
+        "predicted_positives": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 139,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mcc": 0.0
+      },
+      "Time_Manipulation": {
+        "n_covered": 143,
+        "positives": 5,
+        "predicted_positives": 23,
+        "tp": 5,
+        "fp": 18,
+        "fn": 0,
+        "tn": 120,
+        "precision": 0.21739130434782608,
+        "recall": 1.0,
+        "f1": 0.35714285714285715,
+        "mcc": 0.43478260869565216
+      }
+    }
+  },
+  "metrics_compiled_only": {
+    "n_contracts": 140,
+    "macro": {
+      "macro_precision": 0.29697525035559147,
+      "macro_recall": 0.5076593137254902,
+      "macro_f1": 0.35499962222651293,
+      "macro_mcc": 0.32299771658541915,
+      "micro_f1": 0.5987654320987654
+    },
+    "per_class": {
+      "Reentrancy": {
+        "n_covered": 140,
+        "positives": 29,
+        "predicted_positives": 39,
+        "tp": 29,
+        "fp": 10,
+        "fn": 0,
+        "tn": 101,
+        "precision": 0.7435897435897436,
+        "recall": 1.0,
+        "f1": 0.8529411764705882,
+        "mcc": 0.8225567923248076
+      },
+      "Access_Control": {
+        "n_covered": 140,
+        "positives": 17,
+        "predicted_positives": 32,
+        "tp": 6,
+        "fp": 26,
+        "fn": 11,
+        "tn": 97,
+        "precision": 0.1875,
+        "recall": 0.35294117647058826,
+        "f1": 0.24489795918367346,
+        "mcc": 0.11011027004559149
+      },
+      "Arithmetic": {
+        "n_covered": 140,
+        "positives": 15,
+        "predicted_positives": 3,
+        "tp": 0,
+        "fp": 3,
+        "fn": 15,
+        "tn": 122,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mcc": -0.05126145946300566
+      },
+      "Unchecked_Low_Level_Calls": {
+        "n_covered": 140,
+        "positives": 52,
+        "predicted_positives": 58,
+        "tp": 52,
+        "fp": 6,
+        "fn": 0,
+        "tn": 82,
+        "precision": 0.896551724137931,
+        "recall": 1.0,
+        "f1": 0.9454545454545454,
+        "mcc": 0.9140148781568946
+      },
+      "Denial_of_Service": {
+        "n_covered": 140,
+        "positives": 6,
+        "predicted_positives": 20,
+        "tp": 2,
+        "fp": 18,
+        "fn": 4,
+        "tn": 116,
+        "precision": 0.1,
+        "recall": 0.3333333333333333,
+        "f1": 0.15384615384615385,
+        "mcc": 0.11518245674418134
+      },
+      "Bad_Randomness": {
+        "n_covered": 140,
+        "positives": 8,
+        "predicted_positives": 13,
+        "tp": 3,
+        "fp": 10,
+        "fn": 5,
+        "tn": 122,
+        "precision": 0.23076923076923078,
+        "recall": 0.375,
+        "f1": 0.2857142857142857,
+        "mcc": 0.23932142873366816
+      },
+      "Front_Running": {
+        "n_covered": 140,
+        "positives": 4,
+        "predicted_positives": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 136,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mcc": 0.0
+      },
+      "Time_Manipulation": {
+        "n_covered": 140,
+        "positives": 5,
+        "predicted_positives": 23,
+        "tp": 5,
+        "fp": 18,
+        "fn": 0,
+        "tn": 117,
+        "precision": 0.21739130434782608,
+        "recall": 1.0,
+        "f1": 0.35714285714285715,
+        "mcc": 0.4340573661412156
+      }
+    }
+  },
+  "failed_contracts": [
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/parity_wallet_bug_1.sol",
+      "pragma": "0.4.9",
+      "solc_used": "0.4.18",
+      "timeout": false,
+      "error": "returncode=1"
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrancy_bonus.sol",
+      "pragma": "^0.4.24",
+      "solc_used": "0.4.23",
+      "timeout": false,
+      "error": "returncode=1"
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrancy_cross_function.sol",
+      "pragma": "^0.4.24",
+      "solc_used": "0.4.23",
+      "timeout": false,
+      "error": "returncode=1"
+    }
+  ],
+  "per_contract": [
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/FibonacciBalance.sol",
+      "file_name": "FibonacciBalance.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.22",
+      "compiler_hint": "0.4.22",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1300.0943000006373,
+      "total_elapsed_ms": 1300.3994000027888,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "constable-states",
+        "controlled-delegatecall",
+        "deprecated-standards",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "uninitialized-state"
+      ],
+      "num_findings": 15,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/arbitrary_location_write_simple.sol",
+      "file_name": "arbitrary_location_write_simple.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1292.8027999987535,
+      "total_elapsed_ms": 1292.9653999999573,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "naming-convention",
+        "solc-version",
+        "tautology"
+      ],
+      "num_findings": 8,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/incorrect_constructor_name1.sol",
+      "file_name": "incorrect_constructor_name1.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1252.9298000008566,
+      "total_elapsed_ms": 1252.9916999992565,
+      "detectors_triggered": [
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/incorrect_constructor_name2.sol",
+      "file_name": "incorrect_constructor_name2.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1183.2928000003449,
+      "total_elapsed_ms": 1183.3416999979818,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/incorrect_constructor_name3.sol",
+      "file_name": "incorrect_constructor_name3.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1214.3986000010045,
+      "total_elapsed_ms": 1214.4608999988122,
+      "detectors_triggered": [
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/mapping_write.sol",
+      "file_name": "mapping_write.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1206.1218000017107,
+      "total_elapsed_ms": 1206.2240000013844,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "solc-version",
+        "uninitialized-state"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/multiowned_vulnerable.sol",
+      "file_name": "multiowned_vulnerable.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1279.211299999588,
+      "total_elapsed_ms": 1279.291099999682,
+      "detectors_triggered": [
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/mycontract.sol",
+      "file_name": "mycontract.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1157.0327000008547,
+      "total_elapsed_ms": 1157.1506999971461,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "missing-zero-check",
+        "solc-version",
+        "tx-origin"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/parity_wallet_bug_1.sol",
+      "file_name": "parity_wallet_bug_1.sol",
+      "source_category": "access_control",
+      "pragma": "0.4.9",
+      "compiler_hint": "0.4.9",
+      "success": false,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 4797.562699997798,
+      "total_elapsed_ms": 4797.56339999949,
+      "detectors_triggered": [],
+      "num_findings": 0,
+      "error": "returncode=1",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/parity_wallet_bug_2.sol",
+      "file_name": "parity_wallet_bug_2.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.9",
+      "compiler_hint": "0.4.9",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1508.42250000278,
+      "total_elapsed_ms": 1511.3792000011017,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "external-function",
+        "incorrect-modifier",
+        "low-level-calls",
+        "missing-inheritance",
+        "naming-convention",
+        "reentrancy-eth",
+        "reentrancy-events",
+        "solc-version",
+        "suicidal",
+        "timestamp",
+        "unindexed-event-address",
+        "uninitialized-local",
+        "unused-state"
+      ],
+      "num_findings": 73,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/phishable.sol",
+      "file_name": "phishable.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.22",
+      "compiler_hint": "0.4.22",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1213.2601999983308,
+      "total_elapsed_ms": 1213.4072000008018,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "tx-origin"
+      ],
+      "num_findings": 7,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/proxy.sol",
+      "file_name": "proxy.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1251.295599999139,
+      "total_elapsed_ms": 1251.4058999986446,
+      "detectors_triggered": [
+        "controlled-delegatecall",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/rubixi.sol",
+      "file_name": "rubixi.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.15",
+      "compiler_hint": "0.4.15",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1432.5996999978088,
+      "total_elapsed_ms": 2567.326600001252,
+      "detectors_triggered": [
+        "calls-loop",
+        "controlled-array-length",
+        "deprecated-standards",
+        "divide-before-multiply",
+        "events-access",
+        "events-maths",
+        "incorrect-modifier",
+        "missing-zero-check",
+        "msg-value-in-nonpayable",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unchecked-send"
+      ],
+      "num_findings": 34,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Arithmetic",
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/simple_suicide.sol",
+      "file_name": "simple_suicide.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1244.461100002809,
+      "total_elapsed_ms": 1244.5177000008698,
+      "detectors_triggered": [
+        "solc-version",
+        "suicidal"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/unprotected0.sol",
+      "file_name": "unprotected0.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.15",
+      "compiler_hint": "0.4.15",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1301.2659999985772,
+      "total_elapsed_ms": 2405.438599998888,
+      "detectors_triggered": [
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/wallet_02_refund_nosub.sol",
+      "file_name": "wallet_02_refund_nosub.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1175.5234000011114,
+      "total_elapsed_ms": 1175.638099997741,
+      "detectors_triggered": [
+        "missing-zero-check",
+        "reentrancy-unlimited-gas",
+        "solc-version"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/wallet_03_wrong_constructor.sol",
+      "file_name": "wallet_03_wrong_constructor.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1268.3367999998154,
+      "total_elapsed_ms": 1268.4468000006746,
+      "detectors_triggered": [
+        "missing-zero-check",
+        "reentrancy-unlimited-gas",
+        "solc-version"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/access_control/wallet_04_confused_sign.sol",
+      "file_name": "wallet_04_confused_sign.sol",
+      "source_category": "access_control",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1219.5881999978155,
+      "total_elapsed_ms": 1219.709499997407,
+      "detectors_triggered": [
+        "missing-zero-check",
+        "reentrancy-unlimited-gas",
+        "solc-version"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/BECToken.sol",
+      "file_name": "BECToken.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.16",
+      "compiler_hint": "0.4.16",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1542.430699999386,
+      "total_elapsed_ms": 1542.8423999983352,
+      "detectors_triggered": [
+        "constable-states",
+        "external-function",
+        "naming-convention",
+        "solc-version",
+        "too-many-digits"
+      ],
+      "num_findings": 27,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/insecure_transfer.sol",
+      "file_name": "insecure_transfer.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.10",
+      "compiler_hint": "0.4.10",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1264.542299999448,
+      "total_elapsed_ms": 1264.6358999991207,
+      "detectors_triggered": [
+        "erc20-interface",
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_1.sol",
+      "file_name": "integer_overflow_1.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.15",
+      "compiler_hint": "0.4.15",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1139.8552999999083,
+      "total_elapsed_ms": 2394.465000001219,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_add.sol",
+      "file_name": "integer_overflow_add.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1240.5092000008153,
+      "total_elapsed_ms": 1240.5527999981132,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_benign_1.sol",
+      "file_name": "integer_overflow_benign_1.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1176.9896000005247,
+      "total_elapsed_ms": 1177.0481999992626,
+      "detectors_triggered": [
+        "constable-states",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_mapping_sym_1.sol",
+      "file_name": "integer_overflow_mapping_sym_1.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.11",
+      "compiler_hint": "0.4.11",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1265.635799998563,
+      "total_elapsed_ms": 1265.6931999990775,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_minimal.sol",
+      "file_name": "integer_overflow_minimal.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1263.985199999297,
+      "total_elapsed_ms": 1264.0523000009125,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_mul.sol",
+      "file_name": "integer_overflow_mul.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1311.247400000866,
+      "total_elapsed_ms": 1311.3001000019722,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_multitx_multifunc_feasible.sol",
+      "file_name": "integer_overflow_multitx_multifunc_feasible.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1169.041199998901,
+      "total_elapsed_ms": 1169.083499997214,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/integer_overflow_multitx_onefunc_feasible.sol",
+      "file_name": "integer_overflow_multitx_onefunc_feasible.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1274.0750999982993,
+      "total_elapsed_ms": 1274.1250999970362,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/overflow_simple_add.sol",
+      "file_name": "overflow_simple_add.sol",
+      "source_category": "arithmetic",
+      "pragma": "0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1171.6200999981083,
+      "total_elapsed_ms": 1171.6724999969301,
+      "detectors_triggered": [
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/overflow_single_tx.sol",
+      "file_name": "overflow_single_tx.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1257.237099998747,
+      "total_elapsed_ms": 1257.295299998077,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/timelock.sol",
+      "file_name": "timelock.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.10",
+      "compiler_hint": "0.4.10",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1216.639700000087,
+      "total_elapsed_ms": 1216.7573000006087,
+      "detectors_triggered": [
+        "naming-convention",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/token.sol",
+      "file_name": "token.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1361.1966999997094,
+      "total_elapsed_ms": 1361.3118000030227,
+      "detectors_triggered": [
+        "naming-convention",
+        "solc-version",
+        "tautology"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/arithmetic/tokensalechallenge.sol",
+      "file_name": "tokensalechallenge.sol",
+      "source_category": "arithmetic",
+      "pragma": "^0.4.21",
+      "compiler_hint": "0.4.21",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.21",
+      "latency_ms": 1186.9108999999298,
+      "total_elapsed_ms": 1186.9584999985818,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/blackjack.sol",
+      "file_name": "blackjack.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.9",
+      "compiler_hint": "0.4.9",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1473.5190999999759,
+      "total_elapsed_ms": 1474.9483000014152,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "deprecated-standards",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "tautology",
+        "weak-prng"
+      ],
+      "num_findings": 29,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Bad_Randomness"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/etheraffle.sol",
+      "file_name": "etheraffle.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.16",
+      "compiler_hint": "0.4.16",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1313.3682999978191,
+      "total_elapsed_ms": 1313.7725999986287,
+      "detectors_triggered": [
+        "calls-loop",
+        "costly-loop",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unindexed-event-address"
+      ],
+      "num_findings": 9,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/guess_the_random_number.sol",
+      "file_name": "guess_the_random_number.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.21",
+      "compiler_hint": "0.4.21",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.21",
+      "latency_ms": 1227.2110999983852,
+      "total_elapsed_ms": 1227.363100002549,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "deprecated-standards",
+        "incorrect-equality",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 7,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/lottery.sol",
+      "file_name": "lottery.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1289.1662000001816,
+      "total_elapsed_ms": 1289.3866000013077,
+      "detectors_triggered": [
+        "cache-array-length",
+        "controlled-array-length",
+        "deprecated-standards",
+        "incorrect-equality",
+        "msg-value-in-nonpayable",
+        "solc-version"
+      ],
+      "num_findings": 11,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/lucky_doubler.sol",
+      "file_name": "lucky_doubler.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1420.0203000000329,
+      "total_elapsed_ms": 1421.5566999992006,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "deprecated-standards",
+        "events-access",
+        "events-maths",
+        "incorrect-modifier",
+        "missing-zero-check",
+        "msg-value-in-nonpayable",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unchecked-send",
+        "weak-prng"
+      ],
+      "num_findings": 20,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Bad_Randomness",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/old_blockhash.sol",
+      "file_name": "old_blockhash.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1233.5451999970246,
+      "total_elapsed_ms": 1233.604799999739,
+      "detectors_triggered": [
+        "naming-convention",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/random_number_generator.sol",
+      "file_name": "random_number_generator.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1405.0075000013749,
+      "total_elapsed_ms": 1405.1202000009653,
+      "detectors_triggered": [
+        "dead-code",
+        "solc-version",
+        "weak-prng"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Bad_Randomness"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/bad_randomness/smart_billions.sol",
+      "file_name": "smart_billions.sol",
+      "source_category": "bad_randomness",
+      "pragma": "^0.4.13",
+      "compiler_hint": "0.4.13",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.15",
+      "latency_ms": 1871.9068999998854,
+      "total_elapsed_ms": 1880.4796999975224,
+      "detectors_triggered": [
+        "cache-array-length",
+        "constable-states",
+        "controlled-array-length",
+        "costly-loop",
+        "deprecated-standards",
+        "divide-before-multiply",
+        "erc20-interface",
+        "events-access",
+        "events-maths",
+        "incorrect-equality",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "shadowing-local",
+        "solc-version",
+        "too-many-digits"
+      ],
+      "num_findings": 79,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Arithmetic",
+        "Denial_of_Service"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/denial_of_service/auction.sol",
+      "file_name": "auction.sol",
+      "source_category": "denial_of_service",
+      "pragma": "^0.4.15",
+      "compiler_hint": "0.4.15",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1267.3314999992726,
+      "total_elapsed_ms": 2456.5712999974494,
+      "detectors_triggered": [
+        "reentrancy-unlimited-gas",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/denial_of_service/dos_address.sol",
+      "file_name": "dos_address.sol",
+      "source_category": "denial_of_service",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1375.6466999984696,
+      "total_elapsed_ms": 1375.7321999983105,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/denial_of_service/dos_number.sol",
+      "file_name": "dos_number.sol",
+      "source_category": "denial_of_service",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1270.4745000010007,
+      "total_elapsed_ms": 1270.55079999991,
+      "detectors_triggered": [
+        "costly-loop",
+        "solc-version"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/denial_of_service/dos_simple.sol",
+      "file_name": "dos_simple.sol",
+      "source_category": "denial_of_service",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1168.080600000394,
+      "total_elapsed_ms": 1168.1265999977768,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/denial_of_service/list_dos.sol",
+      "file_name": "list_dos.sol",
+      "source_category": "denial_of_service",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1353.406800000812,
+      "total_elapsed_ms": 1354.4814999986556,
+      "detectors_triggered": [
+        "cache-array-length",
+        "controlled-array-length",
+        "missing-zero-check",
+        "msg-value-in-nonpayable",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "timestamp",
+        "unchecked-send"
+      ],
+      "num_findings": 21,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Time_Manipulation",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/denial_of_service/send_loop.sol",
+      "file_name": "send_loop.sol",
+      "source_category": "denial_of_service",
+      "pragma": "0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1193.4749000029115,
+      "total_elapsed_ms": 1193.5819999998785,
+      "detectors_triggered": [
+        "cache-array-length",
+        "calls-loop",
+        "solc-version",
+        "uninitialized-state"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/front_running/ERC20.sol",
+      "file_name": "ERC20.sol",
+      "source_category": "front_running",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1334.0151000011247,
+      "total_elapsed_ms": 1334.1264999980922,
+      "detectors_triggered": [
+        "constable-states",
+        "solc-version",
+        "unused-state"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/front_running/FindThisHash.sol",
+      "file_name": "FindThisHash.sol",
+      "source_category": "front_running",
+      "pragma": "^0.4.22",
+      "compiler_hint": "0.4.22",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1219.301799999812,
+      "total_elapsed_ms": 1219.3990999985544,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "deprecated-standards",
+        "external-function",
+        "solc-version"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/front_running/eth_tx_order_dependence_minimal.sol",
+      "file_name": "eth_tx_order_dependence_minimal.sol",
+      "source_category": "front_running",
+      "pragma": "^0.4.16",
+      "compiler_hint": "0.4.16",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1334.3956999997317,
+      "total_elapsed_ms": 1334.5450000015262,
+      "detectors_triggered": [
+        "events-maths",
+        "reentrancy-unlimited-gas",
+        "solc-version"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/front_running/odds_and_evens.sol",
+      "file_name": "odds_and_evens.sol",
+      "source_category": "front_running",
+      "pragma": "^0.4.2",
+      "compiler_hint": "0.4.2",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1223.6234000010882,
+      "total_elapsed_ms": 1223.82369999832,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "deprecated-standards",
+        "reentrancy-unlimited-gas",
+        "solc-version"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/other/crypto_roulette.sol",
+      "file_name": "crypto_roulette.sol",
+      "source_category": "other",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1252.2220999999263,
+      "total_elapsed_ms": 1252.5249000027543,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "deprecated-standards",
+        "incorrect-equality",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "timestamp",
+        "uninitialized-storage",
+        "weak-prng"
+      ],
+      "num_findings": 12,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Bad_Randomness",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/other/name_registrar.sol",
+      "file_name": "name_registrar.sol",
+      "source_category": "other",
+      "pragma": "^0.4.15",
+      "compiler_hint": "0.4.15",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1400.5237000019406,
+      "total_elapsed_ms": 2613.3860999980243,
+      "detectors_triggered": [
+        "constable-states",
+        "naming-convention",
+        "solc-version",
+        "uninitialized-storage"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/other/open_address_lottery.sol",
+      "file_name": "open_address_lottery.sol",
+      "source_category": "other",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1292.7740999984962,
+      "total_elapsed_ms": 1293.1394999977783,
+      "detectors_triggered": [
+        "boolean-equal",
+        "constable-states",
+        "deprecated-standards",
+        "incorrect-equality",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "timestamp",
+        "uninitialized-storage",
+        "weak-prng"
+      ],
+      "num_findings": 11,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Bad_Randomness",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "file_name": "0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1429.7332999994978,
+      "total_elapsed_ms": 1430.2930000012566,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "file_name": "0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1266.6704000002937,
+      "total_elapsed_ms": 1266.9811000014306,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 18,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol",
+      "file_name": "0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1245.648899999651,
+      "total_elapsed_ms": 1246.0323999985121,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "file_name": "0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1233.6379999978817,
+      "total_elapsed_ms": 1234.0303999990283,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "file_name": "0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1238.873300000705,
+      "total_elapsed_ms": 1239.284299997962,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "deprecated-standards",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 25,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "file_name": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1346.762500001205,
+      "total_elapsed_ms": 1347.2427999986394,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "incorrect-modifier",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-eth",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol",
+      "file_name": "0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1392.442000000301,
+      "total_elapsed_ms": 1392.857599999843,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol",
+      "file_name": "0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1407.1786999993492,
+      "total_elapsed_ms": 1407.5072999985423,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 19,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "file_name": "0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1322.971300000063,
+      "total_elapsed_ms": 1323.364899999433,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol",
+      "file_name": "0x8c7777c45481dba411450c228cb692ac3d550344.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1205.3732000022137,
+      "total_elapsed_ms": 1205.7430000022578,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 19,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol",
+      "file_name": "0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1317.3017000008258,
+      "total_elapsed_ms": 1317.69930000155,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol",
+      "file_name": "0x941d225236464a25eb18076df7da6a91d0f95e9e.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1235.8703999998397,
+      "total_elapsed_ms": 1236.2857000007352,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-benign",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 20,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "file_name": "0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1311.5327000014076,
+      "total_elapsed_ms": 1312.2618999987026,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "deprecated-standards",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 29,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "file_name": "0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1330.0730000009935,
+      "total_elapsed_ms": 1330.5614999990212,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "deprecated-standards",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 25,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "file_name": "0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1279.6445999993011,
+      "total_elapsed_ms": 1279.964099998324,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 19,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol",
+      "file_name": "0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1191.5297000014107,
+      "total_elapsed_ms": 1191.8628999992507,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 18,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "file_name": "0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1257.033699999738,
+      "total_elapsed_ms": 1257.3521000012988,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 19,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "file_name": "0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1187.229799998022,
+      "total_elapsed_ms": 1187.7482999989297,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "deprecated-standards",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 29,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol",
+      "file_name": "0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1303.0973999993876,
+      "total_elapsed_ms": 1303.4917000004498,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 22,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol",
+      "file_name": "0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1375.0108999993245,
+      "total_elapsed_ms": 1375.4335999983596,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/etherbank.sol",
+      "file_name": "etherbank.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1196.236099996895,
+      "total_elapsed_ms": 1196.3678000029176,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "low-level-calls",
+        "msg-value-in-nonpayable",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/etherstore.sol",
+      "file_name": "etherstore.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.10",
+      "compiler_hint": "0.4.10",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1193.024799998966,
+      "total_elapsed_ms": 1193.207699998311,
+      "detectors_triggered": [
+        "constable-states",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 7,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/modifier_reentrancy.sol",
+      "file_name": "modifier_reentrancy.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1310.7386000010592,
+      "total_elapsed_ms": 1310.855800002173,
+      "detectors_triggered": [
+        "naming-convention",
+        "reentrancy-no-eth",
+        "solc-version",
+        "unused-state"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrance.sol",
+      "file_name": "reentrance.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1173.7558000022545,
+      "total_elapsed_ms": 1173.9283999995678,
+      "detectors_triggered": [
+        "low-level-calls",
+        "naming-convention",
+        "redundant-statements",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 8,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrancy_bonus.sol",
+      "file_name": "reentrancy_bonus.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": false,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 4975.099200000841,
+      "total_elapsed_ms": 4975.099600000249,
+      "detectors_triggered": [],
+      "num_findings": 0,
+      "error": "returncode=1",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrancy_cross_function.sol",
+      "file_name": "reentrancy_cross_function.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": false,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 4982.677199997852,
+      "total_elapsed_ms": 4982.677299998613,
+      "detectors_triggered": [],
+      "num_findings": 0,
+      "error": "returncode=1",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrancy_dao.sol",
+      "file_name": "reentrancy_dao.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1310.4982000004384,
+      "total_elapsed_ms": 1310.6176000001142,
+      "detectors_triggered": [
+        "low-level-calls",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrancy_insecure.sol",
+      "file_name": "reentrancy_insecure.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.5.0",
+      "compiler_hint": "0.5.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.5.17",
+      "latency_ms": 1268.824599999789,
+      "total_elapsed_ms": 1268.9430999998876,
+      "detectors_triggered": [
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/reentrancy_simple.sol",
+      "file_name": "reentrancy_simple.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.15",
+      "compiler_hint": "0.4.15",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1166.415900002903,
+      "total_elapsed_ms": 2254.686500000389,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "low-level-calls",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/simple_dao.sol",
+      "file_name": "simple_dao.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.2",
+      "compiler_hint": "0.4.2",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1288.9605999989726,
+      "total_elapsed_ms": 1289.0759000001708,
+      "detectors_triggered": [
+        "low-level-calls",
+        "reentrancy-eth",
+        "solc-version"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/reentrancy/spank_chain_payment.sol",
+      "file_name": "spank_chain_payment.sol",
+      "source_category": "reentrancy",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 2129.7546999994665,
+      "total_elapsed_ms": 2144.8254000024463,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "assembly",
+        "boolean-equal",
+        "constable-states",
+        "constant-function-asm",
+        "external-function",
+        "incorrect-equality",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-benign",
+        "reentrancy-eth",
+        "reentrancy-events",
+        "reentrancy-no-eth",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "tautology",
+        "timestamp"
+      ],
+      "num_findings": 126,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Reentrancy",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/short_addresses/short_address_example.sol",
+      "file_name": "short_address_example.sol",
+      "source_category": "short_addresses",
+      "pragma": "^0.4.11",
+      "compiler_hint": "0.4.11",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1281.2406000011833,
+      "total_elapsed_ms": 1281.308599998738,
+      "detectors_triggered": [
+        "solc-version"
+      ],
+      "num_findings": 2,
+      "error": "",
+      "mapped_dasp_classes": []
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/time_manipulation/ether_lotto.sol",
+      "file_name": "ether_lotto.sol",
+      "source_category": "time_manipulation",
+      "pragma": "^0.4.15",
+      "compiler_hint": "0.4.15",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1180.2733999975317,
+      "total_elapsed_ms": 2411.1188000024413,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "deprecated-standards",
+        "incorrect-equality",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "timestamp",
+        "weak-prng"
+      ],
+      "num_findings": 8,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Bad_Randomness",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/time_manipulation/governmental_survey.sol",
+      "file_name": "governmental_survey.sol",
+      "source_category": "time_manipulation",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1291.4903999990202,
+      "total_elapsed_ms": 1291.8361999982153,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "constable-states",
+        "deprecated-standards",
+        "msg-value-in-nonpayable",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "tautology",
+        "timestamp",
+        "unchecked-send"
+      ],
+      "num_findings": 16,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Time_Manipulation",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/time_manipulation/lottopollo.sol",
+      "file_name": "lottopollo.sol",
+      "source_category": "time_manipulation",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1195.7183999984409,
+      "total_elapsed_ms": 1195.8967999999004,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "msg-value-in-nonpayable",
+        "naming-convention",
+        "solc-version",
+        "timestamp",
+        "unchecked-send"
+      ],
+      "num_findings": 8,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Time_Manipulation",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/time_manipulation/roulette.sol",
+      "file_name": "roulette.sol",
+      "source_category": "time_manipulation",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1263.0914000001212,
+      "total_elapsed_ms": 1263.2390999970085,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "incorrect-equality",
+        "solc-version",
+        "timestamp",
+        "weak-prng"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Bad_Randomness",
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/time_manipulation/timed_crowdsale.sol",
+      "file_name": "timed_crowdsale.sol",
+      "source_category": "time_manipulation",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1222.3598999989918,
+      "total_elapsed_ms": 1222.434900002554,
+      "detectors_triggered": [
+        "solc-version",
+        "timestamp"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Time_Manipulation"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "file_name": "0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1505.9126000014658,
+      "total_elapsed_ms": 1507.23509999807,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "constable-states",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-benign",
+        "reentrancy-events",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unchecked-lowlevel",
+        "unindexed-event-address",
+        "unused-state",
+        "weak-prng"
+      ],
+      "num_findings": 24,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Bad_Randomness",
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+      "file_name": "0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.10",
+      "compiler_hint": "0.4.10",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1148.7898000013956,
+      "total_elapsed_ms": 1148.905600002763,
+      "detectors_triggered": [
+        "low-level-calls",
+        "missing-zero-check",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 5,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "file_name": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.11",
+      "compiler_hint": "0.4.11",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1529.3133000013768,
+      "total_elapsed_ms": 1533.1788000003144,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "boolean-equal",
+        "constable-states",
+        "dead-code",
+        "deprecated-standards",
+        "events-maths",
+        "external-function",
+        "missing-inheritance",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-events",
+        "reentrancy-no-eth",
+        "shadowing-builtin",
+        "solc-version",
+        "unchecked-send",
+        "unchecked-transfer",
+        "unindexed-event-address",
+        "unused-state"
+      ],
+      "num_findings": 100,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol",
+      "file_name": "0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1181.4478000014788,
+      "total_elapsed_ms": 1181.6471999991336,
+      "detectors_triggered": [
+        "calls-loop",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "file_name": "0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1293.8633999983722,
+      "total_elapsed_ms": 1294.2993999968166,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "incorrect-modifier",
+        "locked-ether",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 22,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "file_name": "0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1252.7121999992232,
+      "total_elapsed_ms": 1253.1619000001228,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "incorrect-modifier",
+        "locked-ether",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol",
+      "file_name": "0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1366.7954999982612,
+      "total_elapsed_ms": 1366.994899999554,
+      "detectors_triggered": [
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 9,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol",
+      "file_name": "0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1174.7849999992468,
+      "total_elapsed_ms": 1174.9821000012162,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 9,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol",
+      "file_name": "0x4051334adc52057aca763453820cb0e045076ef3.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1329.4949000010092,
+      "total_elapsed_ms": 1329.7132000006968,
+      "detectors_triggered": [
+        "calls-loop",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol",
+      "file_name": "0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1192.1051999997871,
+      "total_elapsed_ms": 1192.2964000004868,
+      "detectors_triggered": [
+        "calls-loop",
+        "constable-states",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "solc-version",
+        "too-many-digits",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol",
+      "file_name": "0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1276.6620999973384,
+      "total_elapsed_ms": 1276.8651000005775,
+      "detectors_triggered": [
+        "calls-loop",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x524960d55174d912768678d8c606b4d50b79d7b1.sol",
+      "file_name": "0x524960d55174d912768678d8c606b4d50b79d7b1.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.13",
+      "compiler_hint": "0.4.13",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.15",
+      "latency_ms": 1324.4343000005756,
+      "total_elapsed_ms": 1324.5634000013524,
+      "detectors_triggered": [
+        "low-level-calls",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol",
+      "file_name": "0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1210.673699999461,
+      "total_elapsed_ms": 1210.9157999984745,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "calls-loop",
+        "low-level-calls",
+        "missing-zero-check",
+        "solc-version",
+        "unchecked-lowlevel",
+        "unchecked-transfer"
+      ],
+      "num_findings": 9,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol",
+      "file_name": "0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1342.160899999726,
+      "total_elapsed_ms": 1342.3580000016955,
+      "detectors_triggered": [
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 9,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol",
+      "file_name": "0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1251.2720999984595,
+      "total_elapsed_ms": 1251.530699999421,
+      "detectors_triggered": [
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "file_name": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1348.2513000017207,
+      "total_elapsed_ms": 1348.713499999576,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "incorrect-modifier",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-eth",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol",
+      "file_name": "0x663e4229142a27f00bafb5d087e1e730648314c3.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 4334.09020000181,
+      "total_elapsed_ms": 4352.84799999863,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "assembly",
+        "constable-states",
+        "constant-function-asm",
+        "controlled-array-length",
+        "dead-code",
+        "deprecated-standards",
+        "events-access",
+        "external-function",
+        "incorrect-equality",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-benign",
+        "reentrancy-eth",
+        "reentrancy-events",
+        "reentrancy-no-eth",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "timestamp",
+        "unchecked-send",
+        "unchecked-transfer",
+        "unindexed-event-address",
+        "unused-return",
+        "weak-prng"
+      ],
+      "num_findings": 217,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Bad_Randomness",
+        "Reentrancy",
+        "Time_Manipulation",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol",
+      "file_name": "0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1288.2720999987214,
+      "total_elapsed_ms": 1288.484000000608,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol",
+      "file_name": "0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1326.0358000006818,
+      "total_elapsed_ms": 1326.248299999861,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 9,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol",
+      "file_name": "0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1318.5978999972576,
+      "total_elapsed_ms": 1318.8193000023603,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol",
+      "file_name": "0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1423.7577999992936,
+      "total_elapsed_ms": 1425.127300000895,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "constable-states",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-benign",
+        "reentrancy-events",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unchecked-lowlevel",
+        "unindexed-event-address",
+        "unused-state",
+        "weak-prng"
+      ],
+      "num_findings": 24,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Bad_Randomness",
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol",
+      "file_name": "0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1293.5158000000229,
+      "total_elapsed_ms": 1293.7201999993704,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol",
+      "file_name": "0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.16",
+      "compiler_hint": "0.4.16",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1351.7718000002787,
+      "total_elapsed_ms": 1352.226700000756,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "shadowing-local",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol",
+      "file_name": "0x89c1b3807d4c67df034fffb62f3509561218d30b.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.9",
+      "compiler_hint": "0.4.9",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1460.9105000017735,
+      "total_elapsed_ms": 1463.3687999994436,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "external-function",
+        "function-init-state",
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-benign",
+        "reentrancy-eth",
+        "reentrancy-events",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unchecked-lowlevel",
+        "unchecked-send",
+        "unindexed-event-address"
+      ],
+      "num_findings": 39,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "file_name": "0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1343.6576999993122,
+      "total_elapsed_ms": 1344.1035999967426,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "incorrect-modifier",
+        "locked-ether",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 23,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol",
+      "file_name": "0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.16",
+      "compiler_hint": "0.4.16",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1366.619799999171,
+      "total_elapsed_ms": 1367.3678999984986,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "deprecated-standards",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "timestamp",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 22,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Time_Manipulation",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol",
+      "file_name": "0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1328.13779999924,
+      "total_elapsed_ms": 1328.5558999996283,
+      "detectors_triggered": [
+        "constable-states",
+        "deprecated-standards",
+        "events-maths",
+        "low-level-calls",
+        "naming-convention",
+        "shadowing-local",
+        "solc-version",
+        "unchecked-send"
+      ],
+      "num_findings": 20,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xa1fceeff3acc57d257b917e30c4df661401d6431.sol",
+      "file_name": "0xa1fceeff3acc57d257b917e30c4df661401d6431.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1373.1877999998687,
+      "total_elapsed_ms": 1373.6583999998402,
+      "detectors_triggered": [
+        "calls-loop",
+        "external-function",
+        "low-level-calls",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 7,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol",
+      "file_name": "0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1422.2112000024936,
+      "total_elapsed_ms": 1422.411399998964,
+      "detectors_triggered": [
+        "calls-loop",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 9,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol",
+      "file_name": "0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1421.66189999989,
+      "total_elapsed_ms": 1422.4174000009953,
+      "detectors_triggered": [
+        "constable-states",
+        "low-level-calls",
+        "naming-convention",
+        "return-bomb",
+        "shadowing-local",
+        "solc-version",
+        "too-many-digits",
+        "unchecked-lowlevel",
+        "unused-state"
+      ],
+      "num_findings": 22,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol",
+      "file_name": "0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1497.5470999997924,
+      "total_elapsed_ms": 1497.811700002785,
+      "detectors_triggered": [
+        "events-access",
+        "external-function",
+        "incorrect-modifier",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 15,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol",
+      "file_name": "0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1263.0185999987589,
+      "total_elapsed_ms": 1263.227299998107,
+      "detectors_triggered": [
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 8,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "file_name": "0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1441.75499999983,
+      "total_elapsed_ms": 1442.423399999825,
+      "detectors_triggered": [
+        "constable-states",
+        "controlled-array-length",
+        "events-maths",
+        "incorrect-equality",
+        "low-level-calls",
+        "naming-convention",
+        "shadowing-local",
+        "solc-version",
+        "unchecked-lowlevel",
+        "weak-prng"
+      ],
+      "num_findings": 22,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Bad_Randomness",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol",
+      "file_name": "0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1241.8926000027568,
+      "total_elapsed_ms": 1242.0472000012523,
+      "detectors_triggered": [
+        "low-level-calls",
+        "naming-convention",
+        "reentrancy-eth",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol",
+      "file_name": "0xbaa3de6504690efb064420d89e871c27065cdd52.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.23",
+      "compiler_hint": "0.4.23",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.23",
+      "latency_ms": 1238.758899999084,
+      "total_elapsed_ms": 1239.0252000004693,
+      "detectors_triggered": [
+        "events-access",
+        "external-function",
+        "incorrect-modifier",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 15,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "file_name": "0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1222.4986000001081,
+      "total_elapsed_ms": 1222.7500999979384,
+      "detectors_triggered": [
+        "events-access",
+        "external-function",
+        "incorrect-modifier",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "shadowing-state",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 15,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol",
+      "file_name": "0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1076.2930000018969,
+      "total_elapsed_ms": 1076.5022000014142,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol",
+      "file_name": "0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1197.1408999997948,
+      "total_elapsed_ms": 1197.3400999995647,
+      "detectors_triggered": [
+        "calls-loop",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol",
+      "file_name": "0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1192.5365999995847,
+      "total_elapsed_ms": 1192.739199999778,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "file_name": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1296.8715999995766,
+      "total_elapsed_ms": 1299.7912999999244,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "events-access",
+        "events-maths",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-benign",
+        "reentrancy-eth",
+        "reentrancy-events",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unchecked-lowlevel",
+        "unindexed-event-address",
+        "weak-prng"
+      ],
+      "num_findings": 34,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Bad_Randomness",
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol",
+      "file_name": "0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1194.4469000009121,
+      "total_elapsed_ms": 1194.6587000020372,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol",
+      "file_name": "0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1037.9728000007162,
+      "total_elapsed_ms": 1038.1817999987106,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol",
+      "file_name": "0xe894d54dca59cb53fe9cbc5155093605c7068220.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1185.729299999366,
+      "total_elapsed_ms": 1186.0036999969452,
+      "detectors_triggered": [
+        "calls-loop",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 11,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol",
+      "file_name": "0xec329ffc97d75fe03428ae155fc7793431487f63.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.11",
+      "compiler_hint": "0.4.11",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1218.0865999980597,
+      "total_elapsed_ms": 1218.6596000028658,
+      "detectors_triggered": [
+        "assembly",
+        "calls-loop",
+        "constant-function-asm",
+        "controlled-array-length",
+        "deprecated-standards",
+        "events-access",
+        "external-function",
+        "incorrect-modifier",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "reentrancy-no-eth",
+        "solc-version",
+        "too-many-digits",
+        "unchecked-lowlevel",
+        "uninitialized-local"
+      ],
+      "num_findings": 24,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Reentrancy",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol",
+      "file_name": "0xf2570186500a46986f3139f65afedc2afe4f445d.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.16",
+      "compiler_hint": "0.4.16",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.17",
+      "latency_ms": 1174.8226999989129,
+      "total_elapsed_ms": 1174.9632999999449,
+      "detectors_triggered": [
+        "calls-loop",
+        "constable-states",
+        "deprecated-standards",
+        "low-level-calls",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 7,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Denial_of_Service",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xf29ebe930a539a60279ace72c707cba851a57707.sol",
+      "file_name": "0xf29ebe930a539a60279ace72c707cba851a57707.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.24",
+      "compiler_hint": "0.4.24",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.24",
+      "latency_ms": 1166.971200000262,
+      "total_elapsed_ms": 1167.068400001881,
+      "detectors_triggered": [
+        "low-level-calls",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 4,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol",
+      "file_name": "0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.19",
+      "compiler_hint": "0.4.19",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.19",
+      "latency_ms": 1224.8224000031769,
+      "total_elapsed_ms": 1225.070100001176,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "external-function",
+        "low-level-calls",
+        "missing-zero-check",
+        "naming-convention",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/etherpot_lotto.sol",
+      "file_name": "etherpot_lotto.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1194.8424000001978,
+      "total_elapsed_ms": 1195.4298999989987,
+      "detectors_triggered": [
+        "deprecated-standards",
+        "msg-value-in-nonpayable",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "too-many-digits",
+        "unchecked-send",
+        "weak-prng"
+      ],
+      "num_findings": 11,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Bad_Randomness",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "file_name": "king_of_the_ether_throne.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1145.8619000004546,
+      "total_elapsed_ms": 1147.1041000004334,
+      "detectors_triggered": [
+        "controlled-array-length",
+        "divide-before-multiply",
+        "events-access",
+        "incorrect-modifier",
+        "missing-zero-check",
+        "msg-value-in-nonpayable",
+        "naming-convention",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "timestamp",
+        "unchecked-send",
+        "unindexed-event-address"
+      ],
+      "num_findings": 25,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Arithmetic",
+        "Time_Manipulation",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/lotto.sol",
+      "file_name": "lotto.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.18",
+      "compiler_hint": "0.4.18",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.18",
+      "latency_ms": 1174.6085999984643,
+      "total_elapsed_ms": 1174.8141999996733,
+      "detectors_triggered": [
+        "arbitrary-send-eth",
+        "constable-states",
+        "reentrancy-unlimited-gas",
+        "solc-version",
+        "unchecked-send",
+        "uninitialized-state"
+      ],
+      "num_findings": 10,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/mishandled.sol",
+      "file_name": "mishandled.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "^0.4.0",
+      "compiler_hint": "0.4.0",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.11",
+      "latency_ms": 1208.6890999999014,
+      "total_elapsed_ms": 1208.771900001011,
+      "detectors_triggered": [
+        "solc-version",
+        "unchecked-send"
+      ],
+      "num_findings": 3,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    },
+    {
+      "contract_id": "smartbugs_curated::dataset/unchecked_low_level_calls/unchecked_return_value.sol",
+      "file_name": "unchecked_return_value.sol",
+      "source_category": "unchecked_low_level_calls",
+      "pragma": "0.4.25",
+      "compiler_hint": "0.4.25",
+      "success": true,
+      "timeout": false,
+      "solc_used": "0.4.25",
+      "latency_ms": 1052.0255000010366,
+      "total_elapsed_ms": 1052.1664999978384,
+      "detectors_triggered": [
+        "low-level-calls",
+        "missing-zero-check",
+        "solc-version",
+        "unchecked-lowlevel"
+      ],
+      "num_findings": 6,
+      "error": "",
+      "mapped_dasp_classes": [
+        "Unchecked_Low_Level_Calls"
+      ]
+    }
+  ]
+}

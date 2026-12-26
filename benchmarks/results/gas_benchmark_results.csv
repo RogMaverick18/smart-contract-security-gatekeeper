@@ -1,0 +1,46 @@
+section,benchmark,tier,creation_bytes,runtime_bytes,gas_used,baseline_gas,delta_gas,overhead_pct,usd_l2_0_1gwei,usd_10gwei,usd_30gwei,usd_100gwei,notes
+infrastructure,Deploy VulnerabilityRegistry,infra,3214,3101,771069,,,,0.192767,19.2767,57.8302,192.7673,One-time Wave 1 deployment
+infrastructure,Deploy SecureDeployerGuardian,infra,7174,6823,1577390,,,,0.394348,39.4348,118.3042,394.3475,One-time Wave 1 deployment
+infrastructure,Deploy MockDeFiLendingPool,infra,1349,1209,339259,,,,0.084815,8.4815,25.4444,84.8148,One-time Wave 1 deployment
+tier_deploy,Raw CREATE,Small,983,954,259700,259700,0,0.00,0.064925,6.4925,19.4775,64.925,Baseline EOA CREATE
+tier_deploy,"Attestation-Only Cold (1-of-1, 0->1)",Small,983,954,385929,259700,126229,48.61,0.096482,9.6482,28.9447,96.4822,"EIP-712 + 3-Slot Registry, no bytecode scan"
+tier_deploy,"Attestation-Only Warm (1-of-1, 1->2)",Small,983,954,368855,259700,109155,42.03,0.092214,9.2214,27.6641,92.2138,"EIP-712 + 3-Slot Registry, no bytecode scan"
+tier_deploy,"Guardian Yul Cold (1-of-1, 0->1)",Small,983,954,542208,259700,282508,108.78,0.135552,13.5552,40.6656,135.552,Yul calldata + post-CREATE runtime scan
+tier_deploy,"Guardian Yul Warm (1-of-1, 1->2)",Small,983,954,525132,259700,265432,102.21,0.131283,13.1283,39.3849,131.283,Yul scan delta=156277 gas; overhead reduction vs Solidity loop=27.64%
+revert_gas,Revert: DeploymentBlocked,Small,983,954,70680,259700,-189020,-72.78,0.01767,1.767,5.301,17.67,"Valid sig, isSafe=False"
+revert_gas,Revert: InvalidOracleSignature,Small,983,954,70650,259700,-189050,-72.80,0.017663,1.7663,5.2988,17.6625,Forged signer
+revert_gas,Revert: ForbiddenSelfDestruct,Small,1072,954,154287,259700,-105413,-40.59,0.038572,3.8572,11.5715,38.5718,Yul calldata scan caught 0xFF
+tier_deploy,Raw CREATE,Medium,5009,4980,1130382,1130382,0,0.00,0.282596,28.2596,84.7787,282.5955,Baseline EOA CREATE
+tier_deploy,"Attestation-Only Cold (1-of-1, 0->1)",Medium,5009,4980,1258231,1130382,127849,11.31,0.314558,31.4558,94.3673,314.5578,"EIP-712 + 3-Slot Registry, no bytecode scan"
+tier_deploy,"Attestation-Only Warm (1-of-1, 1->2)",Medium,5009,4980,1241131,1130382,110749,9.80,0.310283,31.0283,93.0848,310.2828,"EIP-712 + 3-Slot Registry, no bytecode scan"
+tier_deploy,"Guardian Yul Cold (1-of-1, 0->1)",Medium,5009,4980,2043958,1130382,913576,80.82,0.51099,51.099,153.2969,510.9895,Yul calldata + post-CREATE runtime scan
+tier_deploy,"Guardian Yul Warm (1-of-1, 1->2)",Medium,5009,4980,2026832,1130382,896450,79.31,0.506708,50.6708,152.0124,506.708,Yul scan delta=785701 gas; overhead reduction vs Solidity loop=40.24%
+revert_gas,Revert: DeploymentBlocked,Medium,5009,4980,231780,1130382,-898602,-79.50,0.057945,5.7945,17.3835,57.945,"Valid sig, isSafe=False"
+revert_gas,Revert: InvalidOracleSignature,Medium,5009,4980,231780,1130382,-898602,-79.50,0.057945,5.7945,17.3835,57.945,Forged signer
+revert_gas,Revert: ForbiddenSelfDestruct,Medium,5113,4980,535901,1130382,-594481,-52.59,0.133975,13.3975,40.1926,133.9753,Yul calldata scan caught 0xFF
+tier_deploy,Raw CREATE,Large,16436,16407,3601853,3601853,0,0.00,0.900463,90.0463,270.139,900.4633,Baseline EOA CREATE
+tier_deploy,"Attestation-Only Cold (1-of-1, 0->1)",Large,16436,16407,3734564,3601853,132711,3.68,0.933641,93.3641,280.0923,933.641,"EIP-712 + 3-Slot Registry, no bytecode scan"
+tier_deploy,"Attestation-Only Warm (1-of-1, 1->2)",Large,16436,16407,3717450,3601853,115597,3.21,0.929363,92.9363,278.8088,929.3625,"EIP-712 + 3-Slot Registry, no bytecode scan"
+tier_deploy,"Guardian Yul Cold (1-of-1, 0->1)",Large,16436,16407,6280478,3601853,2678625,74.37,1.57012,157.012,471.0359,1570.1195,Yul calldata + post-CREATE runtime scan
+tier_deploy,"Guardian Yul Warm (1-of-1, 1->2)",Large,16436,16407,6263404,3601853,2661551,73.89,1.565851,156.5851,469.7553,1565.851,Yul scan delta=2545954 gas; overhead reduction vs Solidity loop=43.74%
+revert_gas,Revert: DeploymentBlocked,Large,16436,16407,688650,3601853,-2913203,-80.88,0.172162,17.2163,51.6487,172.1625,"Valid sig, isSafe=False"
+revert_gas,Revert: InvalidOracleSignature,Large,16436,16407,688620,3601853,-2913233,-80.88,0.172155,17.2155,51.6465,172.155,Forged signer
+revert_gas,Revert: ForbiddenSelfDestruct,Large,16525,16407,1599712,3601853,-2002141,-55.59,0.399928,39.9928,119.9784,399.928,Yul calldata scan caught 0xFF
+quorum_scaling,Quorum 1-of-1 Cold (0->1),Medium,5009,4980,2043958,1130382,913576,80.82,0.51099,51.099,153.2969,510.9895,threshold=1
+quorum_scaling,Quorum 1-of-1 Warm (1->2),Medium,5009,4980,2026858,1130382,896476,79.31,0.506715,50.6715,152.0144,506.7145,threshold=1
+quorum_scaling,Quorum 2-of-3 Cold (0->1),Medium,5009,4980,2051990,1130382,921608,81.53,0.512997,51.2998,153.8992,512.9975,threshold=2
+quorum_scaling,Quorum 2-of-3 Warm (1->2),Medium,5009,4980,2034902,1130382,904520,80.02,0.508726,50.8726,152.6177,508.7255,threshold=2
+quorum_scaling,Quorum 3-of-5 Cold (0->1),Medium,5009,4980,2060037,1130382,929655,82.24,0.515009,51.5009,154.5028,515.0093,threshold=3
+quorum_scaling,Quorum 3-of-5 Warm (1->2),Medium,5009,4980,2042975,1130382,912593,80.73,0.510744,51.0744,153.2231,510.7438,threshold=3
+revert_gas,Revert: DuplicateOrUnsortedSigner (2-of-3),Medium,5009,4980,234660,1130382,-895722,-79.24,0.058665,5.8665,17.5995,58.665,Duplicate signer blocked
+revert_gas,Revert: Post-CREATE Runtime 0xFF (XOR),Obfuscated,13,1,107417,,,,0.026854,2.6854,8.0563,26.8543,Caught after CREATE via extcodecopy Yul scan
+payable_args,Raw CREATE (PayableVaultWithArgs + 2.5 ETH),PayableArgs,378,173,137604,137604,0,0.00,0.034401,3.4401,10.3203,34.401,314 + 64 (378 B) initCode + 2.5 ETH
+payable_args,Guardian Cold (PayableVaultWithArgs + 2.5 ETH),PayableArgs,378,173,308086,137604,170482,123.89,0.077022,7.7022,23.1065,77.0215,314 + 64 (378 B) initCode + 2.5 ETH
+payable_args,Guardian Warm (PayableVaultWithArgs + 2.5 ETH),PayableArgs,378,173,290986,137604,153382,111.47,0.072747,7.2747,21.8239,72.7465,314 + 64 (378 B) initCode + 2.5 ETH
+registry_defi,VulnerabilityRegistry.recordAudit (cold counter 0->1),Registry,0,0,118520,,,,0.02963,2.963,8.889,29.63,3-slot 96B AuditReport + counter 0->1
+registry_defi,VulnerabilityRegistry.recordAudit (steady-state 3 slots),Registry,0,0,101420,,,,0.025355,2.5355,7.6065,25.355,3-slot 96B AuditReport + warm counter
+registry_defi,VulnerabilityRegistry.revokeAudit (direct oracle),Registry,0,0,32120,,,,0.00803,0.803,2.409,8.03,Slot-2 1-byte revoked=true SSTORE + AuditRevoked
+registry_defi,SecureDeployerGuardian.revokeAuditWithQuorum (2-of-3),Registry,0,0,78740,,,,0.019685,1.9685,5.9055,19.685,EIP-712 2-of-3 quorum + revokeAudit
+registry_defi,DeFiConsumer.baselineDeposit (no registry check),Composability,0,0,29203,29203,0,0.00,0.007301,0.7301,2.1902,7.3008,Warm state-write baseline
+registry_defi,DeFiConsumer.gatedDeposit (integrateProtocolVault),Composability,0,0,46194,29203,16991,58.18,0.011549,1.1549,3.4646,11.5485,STATICCALL + SLOAD (!revoked && isSafe)
+registry_defi,DeFiConsumer.riskBudgetedDeposit (with maxRisk),Composability,0,0,46747,29203,17544,60.08,0.011687,1.1687,3.506,11.6868,STATICCALL + SLOAD + maxRisk threshold

@@ -1,0 +1,941 @@
+{
+  "model_input_dim": 210,
+  "calibrator_type": "platt",
+  "feature_extractor": "extract_features_from_source (solcx + AST + ABI + 150-opcode EVM disassembly)",
+  "total_attack_lab_contracts": 9,
+  "compile_success_count": 9,
+  "real_pyevm_exploit_proofs_passed": 9,
+  "honest_210d_vulnerable_contracts_blocked": "8/8",
+  "honest_210d_exact_target_hits": "2/9",
+  "clean_counter_allow_verified": true,
+  "manual_review_fail_closed_verified": true,
+  "batch_token_transfer_verdict": "BLOCK",
+  "production_treasury_hardened_verdict": "BLOCK",
+  "hardened_control_zero_shot_false_positive": true,
+  "notes": "Wave 2 Platt 210-D bundle (platt): blocked 8/8 vulnerable Attack Lab contracts with 2/9 exact hits; BatchTokenTransfer=BLOCK, ProductionTreasury_Hardened=BLOCK; CleanCounter=ALLOW; MANUAL_REVIEW verified fail-closed.",
+  "contracts": [
+    {
+      "filename": "EtherVault.sol",
+      "expected_target": "Reentrancy",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00001010",
+      "risk_score": 844,
+      "flagged_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ],
+      "exact_target_hit": false,
+      "slither_escalation": null,
+      "tx_hash": "0x2c6b604e7eb1dee608d090a3336fbebfc11b6a7d3de80cb93485d62a019b0c8e",
+      "gas_used": 78591,
+      "feature_extraction_ms": 115.57,
+      "inference_ms": 20.48,
+      "evm_ms": 118.45,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.220552,
+          "calibrated_prob": 0.209018,
+          "tau": 0.495152,
+          "xgb": 0.206141,
+          "lgb": 0.190755,
+          "deep": 0.285324,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.830556,
+          "calibrated_prob": 0.834168,
+          "tau": 0.446667,
+          "xgb": 0.802971,
+          "lgb": 0.741131,
+          "deep": 0.999889,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.174469,
+          "calibrated_prob": 0.140647,
+          "tau": 0.456364,
+          "xgb": 0.18553,
+          "lgb": 0.27643,
+          "deep": 0.014028,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.741807,
+          "calibrated_prob": 0.844359,
+          "tau": 0.456364,
+          "xgb": 0.683213,
+          "lgb": 0.626118,
+          "deep": 0.997523,
+          "flagged": true,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.038103,
+          "calibrated_prob": 0.02149,
+          "tau": 0.417576,
+          "xgb": 0.078135,
+          "lgb": 0.019496,
+          "deep": 0.000103,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.002624,
+          "calibrated_prob": 0.004203,
+          "tau": 0.359394,
+          "xgb": 0.004571,
+          "lgb": 0.002272,
+          "deep": 1e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.012454,
+          "calibrated_prob": 0.01393,
+          "tau": 0.223636,
+          "xgb": 0.02107,
+          "lgb": 0.011499,
+          "deep": 7e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.002291,
+          "calibrated_prob": 0.001188,
+          "tau": 0.543636,
+          "xgb": 0.00192,
+          "lgb": 0.003379,
+          "deep": 0.001359,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "AdminWallet.sol",
+      "expected_target": "Access_Control",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00000010",
+      "risk_score": 886,
+      "flagged_classes": [
+        "Access_Control"
+      ],
+      "exact_target_hit": true,
+      "slither_escalation": null,
+      "tx_hash": "0x6104c0f1586d978377128d20a0baada01de1d0fa406a78140c76184506a25ca2",
+      "gas_used": 77363,
+      "feature_extraction_ms": 92.99,
+      "inference_ms": 13.89,
+      "evm_ms": 118.72,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.154342,
+          "calibrated_prob": 0.142051,
+          "tau": 0.495152,
+          "xgb": 0.167975,
+          "lgb": 0.220271,
+          "deep": 0.04023,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.877423,
+          "calibrated_prob": 0.885875,
+          "tau": 0.446667,
+          "xgb": 0.870438,
+          "lgb": 0.952666,
+          "deep": 0.783259,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.095793,
+          "calibrated_prob": 0.068046,
+          "tau": 0.456364,
+          "xgb": 0.14269,
+          "lgb": 0.107958,
+          "deep": 0.003726,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.03367,
+          "calibrated_prob": 0.017337,
+          "tau": 0.456364,
+          "xgb": 0.057095,
+          "lgb": 0.029975,
+          "deep": 0.001362,
+          "flagged": false,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.22582,
+          "calibrated_prob": 0.197621,
+          "tau": 0.417576,
+          "xgb": 0.28445,
+          "lgb": 0.249322,
+          "deep": 0.099109,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.000202,
+          "calibrated_prob": 0.000309,
+          "tau": 0.359394,
+          "xgb": 0.000425,
+          "lgb": 9.1e-05,
+          "deep": 2e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.004547,
+          "calibrated_prob": 0.004826,
+          "tau": 0.223636,
+          "xgb": 0.008902,
+          "lgb": 0.002814,
+          "deep": 4e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.006752,
+          "calibrated_prob": 0.004019,
+          "tau": 0.543636,
+          "xgb": 0.006278,
+          "lgb": 0.012102,
+          "deep": 1.8e-05,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "BatchTokenTransfer.sol",
+      "expected_target": "Arithmetic",
+      "solc_version": "0.7.6",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00000010",
+      "risk_score": 459,
+      "flagged_classes": [
+        "Access_Control"
+      ],
+      "exact_target_hit": false,
+      "slither_escalation": null,
+      "tx_hash": "0xc35122a687eea11704756ac6766a9bf2fd985d392cf6b002c0993f510fa857ed",
+      "gas_used": 79258,
+      "feature_extraction_ms": 354.21,
+      "inference_ms": 10.76,
+      "evm_ms": 106.86,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.002737,
+          "calibrated_prob": 0.001882,
+          "tau": 0.495152,
+          "xgb": 0.005156,
+          "lgb": 0.00188,
+          "deep": 6.6e-05,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.509077,
+          "calibrated_prob": 0.459094,
+          "tau": 0.446667,
+          "xgb": 0.675703,
+          "lgb": 0.587695,
+          "deep": 0.132411,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.28473,
+          "calibrated_prob": 0.255425,
+          "tau": 0.456364,
+          "xgb": 0.332337,
+          "lgb": 0.303081,
+          "deep": 0.18287,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.006959,
+          "calibrated_prob": 0.002195,
+          "tau": 0.456364,
+          "xgb": 0.010945,
+          "lgb": 0.007319,
+          "deep": 7.9e-05,
+          "flagged": false,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.007392,
+          "calibrated_prob": 0.002895,
+          "tau": 0.417576,
+          "xgb": 0.009988,
+          "lgb": 0.005079,
+          "deep": 0.006476,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.000167,
+          "calibrated_prob": 0.000254,
+          "tau": 0.359394,
+          "xgb": 0.000256,
+          "lgb": 0.000182,
+          "deep": 3e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.000137,
+          "calibrated_prob": 0.000121,
+          "tau": 0.223636,
+          "xgb": 0.000226,
+          "lgb": 0.000129,
+          "deep": 7e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.002096,
+          "calibrated_prob": 0.001075,
+          "tau": 0.543636,
+          "xgb": 0.001928,
+          "lgb": 0.003712,
+          "deep": 0.000103,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "LendingPoolReward.sol",
+      "expected_target": "Unchecked_Low_Level_Calls",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00000010",
+      "risk_score": 908,
+      "flagged_classes": [
+        "Access_Control"
+      ],
+      "exact_target_hit": false,
+      "slither_escalation": null,
+      "tx_hash": "0xff94da6a236ec55292997dd942c2a4113c8acacd20361287a2e7be8938d27367",
+      "gas_used": 82764,
+      "feature_extraction_ms": 101.78,
+      "inference_ms": 9.82,
+      "evm_ms": 110.9,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.281929,
+          "calibrated_prob": 0.272567,
+          "tau": 0.495152,
+          "xgb": 0.404334,
+          "lgb": 0.330837,
+          "deep": 0.017608,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.898003,
+          "calibrated_prob": 0.907744,
+          "tau": 0.446667,
+          "xgb": 0.83216,
+          "lgb": 0.912859,
+          "deep": 0.982552,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.247102,
+          "calibrated_prob": 0.214927,
+          "tau": 0.456364,
+          "xgb": 0.300165,
+          "lgb": 0.362695,
+          "deep": 0.00037,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.321578,
+          "calibrated_prob": 0.343355,
+          "tau": 0.456364,
+          "xgb": 0.443693,
+          "lgb": 0.402,
+          "deep": 0.013602,
+          "flagged": false,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.326637,
+          "calibrated_prob": 0.31315,
+          "tau": 0.417576,
+          "xgb": 0.445953,
+          "lgb": 0.307717,
+          "deep": 0.16222,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.000346,
+          "calibrated_prob": 0.000534,
+          "tau": 0.359394,
+          "xgb": 0.000596,
+          "lgb": 0.000307,
+          "deep": 0.0,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.002983,
+          "calibrated_prob": 0.003096,
+          "tau": 0.223636,
+          "xgb": 0.002373,
+          "lgb": 0.00581,
+          "deep": 1e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.001661,
+          "calibrated_prob": 0.000827,
+          "tau": 0.543636,
+          "xgb": 0.002452,
+          "lgb": 0.001906,
+          "deep": 5.4e-05,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "AuctionManager.sol",
+      "expected_target": "Denial_of_Service",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00001010",
+      "risk_score": 620,
+      "flagged_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ],
+      "exact_target_hit": false,
+      "slither_escalation": null,
+      "tx_hash": "0x676e02bcc26ed77ff8cf0f57a2546bc8819b7f6488b49150be2d20639876f9bd",
+      "gas_used": 76316,
+      "feature_extraction_ms": 87.56,
+      "inference_ms": 10.45,
+      "evm_ms": 113.46,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.213672,
+          "calibrated_prob": 0.201973,
+          "tau": 0.495152,
+          "xgb": 0.297339,
+          "lgb": 0.211589,
+          "deep": 0.082721,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.647211,
+          "calibrated_prob": 0.620006,
+          "tau": 0.446667,
+          "xgb": 0.701752,
+          "lgb": 0.892572,
+          "deep": 0.216437,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.10085,
+          "calibrated_prob": 0.072399,
+          "tau": 0.456364,
+          "xgb": 0.113592,
+          "lgb": 0.13153,
+          "deep": 0.037512,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.466303,
+          "calibrated_prob": 0.53633,
+          "tau": 0.456364,
+          "xgb": 0.379952,
+          "lgb": 0.295254,
+          "deep": 0.843935,
+          "flagged": true,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.139776,
+          "calibrated_prob": 0.108168,
+          "tau": 0.417576,
+          "xgb": 0.234168,
+          "lgb": 0.129609,
+          "deep": 0.002984,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 9.9e-05,
+          "calibrated_prob": 0.000149,
+          "tau": 0.359394,
+          "xgb": 0.000178,
+          "lgb": 8e-05,
+          "deep": 0.0,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.003716,
+          "calibrated_prob": 0.003902,
+          "tau": 0.223636,
+          "xgb": 0.007583,
+          "lgb": 0.001915,
+          "deep": 4.9e-05,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.083212,
+          "calibrated_prob": 0.06944,
+          "tau": 0.543636,
+          "xgb": 0.004808,
+          "lgb": 0.004988,
+          "deep": 0.318173,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "RouletteGame.sol",
+      "expected_target": "Bad_Randomness",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00000110",
+      "risk_score": 917,
+      "flagged_classes": [
+        "Access_Control",
+        "Arithmetic"
+      ],
+      "exact_target_hit": false,
+      "slither_escalation": null,
+      "tx_hash": "0x88e9983801cbd140ec06b9e7f58b32652dfe666059bf94d38db30ecac08c1b9c",
+      "gas_used": 77281,
+      "feature_extraction_ms": 99.28,
+      "inference_ms": 12.07,
+      "evm_ms": 112.43,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.224733,
+          "calibrated_prob": 0.213309,
+          "tau": 0.495152,
+          "xgb": 0.343062,
+          "lgb": 0.249743,
+          "deep": 0.000394,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.907381,
+          "calibrated_prob": 0.917495,
+          "tau": 0.446667,
+          "xgb": 0.893125,
+          "lgb": 0.940042,
+          "deep": 0.884464,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.504439,
+          "calibrated_prob": 0.506871,
+          "tau": 0.456364,
+          "xgb": 0.688191,
+          "lgb": 0.654544,
+          "deep": 0.000287,
+          "flagged": true,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.057554,
+          "calibrated_prob": 0.035268,
+          "tau": 0.456364,
+          "xgb": 0.092261,
+          "lgb": 0.058932,
+          "deep": 9.4e-05,
+          "flagged": false,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.110031,
+          "calibrated_prob": 0.08014,
+          "tau": 0.417576,
+          "xgb": 0.057715,
+          "lgb": 0.243589,
+          "deep": 0.006757,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.012077,
+          "calibrated_prob": 0.019793,
+          "tau": 0.359394,
+          "xgb": 0.023437,
+          "lgb": 0.00718,
+          "deep": 0.000757,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.013176,
+          "calibrated_prob": 0.014779,
+          "tau": 0.223636,
+          "xgb": 0.017839,
+          "lgb": 0.017254,
+          "deep": 8e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.491394,
+          "calibrated_prob": 0.516725,
+          "tau": 0.543636,
+          "xgb": 0.681448,
+          "lgb": 0.623041,
+          "deep": 0.003003,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "DEXOrderMatcher.sol",
+      "expected_target": "Front_Running",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00000010",
+      "risk_score": 917,
+      "flagged_classes": [
+        "Access_Control"
+      ],
+      "exact_target_hit": false,
+      "slither_escalation": null,
+      "tx_hash": "0x1e419d8255daeb5e10278c3c371ea15f35317a3fb2688993f1533ea2ef0dabfe",
+      "gas_used": 79016,
+      "feature_extraction_ms": 129.89,
+      "inference_ms": 12.88,
+      "evm_ms": 108.89,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.470401,
+          "calibrated_prob": 0.47222,
+          "tau": 0.495152,
+          "xgb": 0.344147,
+          "lgb": 0.237648,
+          "deep": 0.998264,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.906916,
+          "calibrated_prob": 0.917015,
+          "tau": 0.446667,
+          "xgb": 0.8584,
+          "lgb": 0.895886,
+          "deep": 0.999984,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.260665,
+          "calibrated_prob": 0.229387,
+          "tau": 0.456364,
+          "xgb": 0.320084,
+          "lgb": 0.298645,
+          "deep": 0.112423,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.3085,
+          "calibrated_prob": 0.325838,
+          "tau": 0.456364,
+          "xgb": 0.080395,
+          "lgb": 0.077313,
+          "deep": 0.997128,
+          "flagged": false,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.144075,
+          "calibrated_prob": 0.11236,
+          "tau": 0.417576,
+          "xgb": 0.243238,
+          "lgb": 0.133265,
+          "deep": 0.000546,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.000134,
+          "calibrated_prob": 0.000204,
+          "tau": 0.359394,
+          "xgb": 0.000272,
+          "lgb": 7.3e-05,
+          "deep": 0.0,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.0027,
+          "calibrated_prob": 0.002788,
+          "tau": 0.223636,
+          "xgb": 0.005605,
+          "lgb": 0.001305,
+          "deep": 5e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.066227,
+          "calibrated_prob": 0.053506,
+          "tau": 0.543636,
+          "xgb": 0.005379,
+          "lgb": 0.008529,
+          "deep": 0.244361,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "StakingTimelock.sol",
+      "expected_target": "Time_Manipulation",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b10000010",
+      "risk_score": 878,
+      "flagged_classes": [
+        "Access_Control",
+        "Time_Manipulation"
+      ],
+      "exact_target_hit": true,
+      "slither_escalation": null,
+      "tx_hash": "0x0974e49341533525489cdd8f7af07794e7b730ce7b1be6a778a4ebda9192a57b",
+      "gas_used": 74861,
+      "feature_extraction_ms": 87.87,
+      "inference_ms": 12.81,
+      "evm_ms": 116.91,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.177664,
+          "calibrated_prob": 0.165411,
+          "tau": 0.495152,
+          "xgb": 0.283171,
+          "lgb": 0.169313,
+          "deep": 0.020544,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.806822,
+          "calibrated_prob": 0.807223,
+          "tau": 0.446667,
+          "xgb": 0.87923,
+          "lgb": 0.866074,
+          "deep": 0.608018,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.153098,
+          "calibrated_prob": 0.119989,
+          "tau": 0.456364,
+          "xgb": 0.207445,
+          "lgb": 0.196604,
+          "deep": 0.005234,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.090558,
+          "calibrated_prob": 0.064518,
+          "tau": 0.456364,
+          "xgb": 0.122863,
+          "lgb": 0.066678,
+          "deep": 0.0723,
+          "flagged": false,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.144699,
+          "calibrated_prob": 0.112972,
+          "tau": 0.417576,
+          "xgb": 0.158066,
+          "lgb": 0.21481,
+          "deep": 0.025156,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.004935,
+          "calibrated_prob": 0.007989,
+          "tau": 0.359394,
+          "xgb": 0.009725,
+          "lgb": 0.002982,
+          "deep": 5e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.012703,
+          "calibrated_prob": 0.014222,
+          "tau": 0.223636,
+          "xgb": 0.010775,
+          "lgb": 0.021817,
+          "deep": 0.003029,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.840575,
+          "calibrated_prob": 0.878371,
+          "tau": 0.543636,
+          "xgb": 0.748517,
+          "lgb": 0.849329,
+          "deep": 0.975612,
+          "flagged": true,
+          "reliable": true
+        }
+      }
+    },
+    {
+      "filename": "ProductionTreasury_Hardened.sol",
+      "expected_target": "Clean_Hardened",
+      "solc_version": "0.8.20",
+      "compile_mode": "solcx",
+      "is_safe": false,
+      "verdict_tier": "BLOCK",
+      "bitmask": "0b00001010",
+      "risk_score": 991,
+      "flagged_classes": [
+        "Access_Control",
+        "Unchecked_Low_Level_Calls"
+      ],
+      "exact_target_hit": false,
+      "slither_escalation": null,
+      "tx_hash": "0x60ae00305e45b129f99a2eabb2ab844a26fd83129acf8da66838378ec5a9b9f8",
+      "gas_used": 81011,
+      "feature_extraction_ms": 110.35,
+      "inference_ms": 12.31,
+      "evm_ms": 115.72,
+      "per_class_scores": {
+        "Reentrancy": {
+          "raw_ensemble": 0.207535,
+          "calibrated_prob": 0.195703,
+          "tau": 0.495152,
+          "xgb": 0.193316,
+          "lgb": 0.359342,
+          "deep": 0.017755,
+          "flagged": false,
+          "reliable": true
+        },
+        "Access_Control": {
+          "raw_ensemble": 0.986305,
+          "calibrated_prob": 0.990935,
+          "tau": 0.446667,
+          "xgb": 0.982254,
+          "lgb": 0.981167,
+          "deep": 0.999981,
+          "flagged": true,
+          "reliable": true
+        },
+        "Arithmetic": {
+          "raw_ensemble": 0.33969,
+          "calibrated_prob": 0.316447,
+          "tau": 0.456364,
+          "xgb": 0.489825,
+          "lgb": 0.410609,
+          "deep": 0.000189,
+          "flagged": false,
+          "reliable": true
+        },
+        "Unchecked_Low_Level_Calls": {
+          "raw_ensemble": 0.612317,
+          "calibrated_prob": 0.713866,
+          "tau": 0.456364,
+          "xgb": 0.510699,
+          "lgb": 0.490075,
+          "deep": 0.946044,
+          "flagged": true,
+          "reliable": true
+        },
+        "Denial_of_Service": {
+          "raw_ensemble": 0.023804,
+          "calibrated_prob": 0.012058,
+          "tau": 0.417576,
+          "xgb": 0.027901,
+          "lgb": 0.036109,
+          "deep": 1.9e-05,
+          "flagged": false,
+          "reliable": true
+        },
+        "Bad_Randomness": {
+          "raw_ensemble": 0.000261,
+          "calibrated_prob": 0.000401,
+          "tau": 0.359394,
+          "xgb": 0.000477,
+          "lgb": 0.000198,
+          "deep": 3e-06,
+          "flagged": false,
+          "reliable": false
+        },
+        "Front_Running": {
+          "raw_ensemble": 0.017797,
+          "calibrated_prob": 0.020269,
+          "tau": 0.223636,
+          "xgb": 0.0253,
+          "lgb": 0.021597,
+          "deep": 0.00047,
+          "flagged": false,
+          "reliable": false
+        },
+        "Time_Manipulation": {
+          "raw_ensemble": 0.004922,
+          "calibrated_prob": 0.002813,
+          "tau": 0.543636,
+          "xgb": 0.006,
+          "lgb": 0.00564,
+          "deep": 0.00219,
+          "flagged": false,
+          "reliable": true
+        }
+      }
+    }
+  ]
+}

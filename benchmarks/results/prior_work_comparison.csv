@@ -1,0 +1,5 @@
+Model,Authors_Citation,Year,Venue,Evaluation_Dataset,Reentrancy_F1_pct,Time_Manipulation_F1_pct,Additional_Reported_Metrics,Comparable_Same_Split
+DA-GNN,"Zhen et al., Computer Networks (2024; 2022 lineage)",2024,Computer Networks,ESC / VSC (isolated binary subsets),72.92,55.13,Opcode CFG + Dual-Attention GNN; isolated binary tasks,False
+WIDENNet,"Osei et al., Sci. Comput. Program. (2024; 2023 lineage)",2024,Science of Computer Programming,ESC / EVM opcode datasets (isolated binary),67.44,54.78,~83.07% avg accuracy across binary tasks; no public code,False
+TMF-Net,"Wang et al., Information Fusion (2025)",2025,Information Fusion,ESC / VSC / SmartBugs (binary/per-type),75.43,72.88,~85.22% avg F1; no public official checkpoint,False
+CPGNet,"Liang et al., Blockchain: Research & Applications (2026)",2026,Blockchain: Research and Applications,ESC / VSC (isolated binary CPG tasks),78.1,71.53,89.15% Reentrancy acc; 89.02% Timestamp acc; no public code,False

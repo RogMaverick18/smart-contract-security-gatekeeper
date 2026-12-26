@@ -56,22 +56,25 @@ def main() -> int:
             cross_cmd.append("--skip-slither")
         steps.extend(
             [
-                ("Stage 3: Solidity 15/15 Security, Yul, Quorum & Revocation", [py, str(BENCHMARKS_DIR / "test_solidity_security.py")]),
+                ("Stage 3: Solidity 16/16 Security (V00-V15), Yul & Quorum", [py, str(BENCHMARKS_DIR / "test_solidity_security.py")]),
                 ("Stage 4a: Py-EVM 4-Way Gas & Quorum Benchmark", [py, str(BENCHMARKS_DIR / "benchmark_gas.py")]),
                 ("Stage 4b: Full Corpus Tiered Latency Benchmark", [py, str(BENCHMARKS_DIR / "benchmark_latency.py")]),
                 ("Stage 4c: FastAPI Concurrency Stress Benchmark", [py, str(BENCHMARKS_DIR / "benchmark_cloud_concurrency.py")]),
                 ("Stage 5a: Real Py-EVM Attack Lab & Fail-Closed Audit", [py, str(BENCHMARKS_DIR / "test_attack_lab_real.py")]),
-                ("Stage 5b: Blind Spot A1 Adversarial Evasion Suite", [py, str(BENCHMARKS_DIR / "run_adversarial_evasion_test.py")]),
-                (
-                    "Stage 6: Cross-Dataset 210-D Platt, Saerens, Few-Shot, Pareto & Reports",
-                    cross_cmd,
-                ),
+                ("Stage 5b: Cross-Dataset 210-D Platt, Saerens, Few-Shot & Pareto", cross_cmd),
+                ("Stage 5c: Blind Spot A1 Adversarial Evasion Suite", [py, str(BENCHMARKS_DIR / "run_adversarial_evasion_test.py")]),
+                ("Stage 6a: Exp 1 >=2-Tool Consensus Training & Transfer", [py, str(BENCHMARKS_DIR / "run_exp1_consensus_training.py")]),
+                ("Stage 6b: Exp 2 Native TreeSHAP Attribution & Forensics", [py, str(BENCHMARKS_DIR / "run_exp2_treeshap.py")]),
+                ("Stage 6c: Exp 3 Protocol B A1b vs A4b Regime Parity", [py, str(BENCHMARKS_DIR / "run_exp3_regime_parity.py")]),
+                ("Stage 6d: Exp 4 Calibration Bins, Abstention & OOD", [py, str(BENCHMARKS_DIR / "run_exp4_calibration_ood.py")]),
+                ("Stage 6e: Exp 5 Benign Hardened-Contract Admission (N=20)", [py, str(BENCHMARKS_DIR / "run_exp5_benign_admission.py")]),
+                ("Stage 6f: Final Unified Reports, LaTeX & Summary Sync", [py, str(BENCHMARKS_DIR / "run_cross_dataset_eval.py"), "--reports-only"]),
             ]
         )
     else:
         steps = [
             ("Label Noise Audit: DIVE A4 Tool Consensus", [py, str(BENCHMARKS_DIR / "dive_label_noise_audit.py")]),
-            ("Security: Solidity 14/14 Yul, Quorum & Revocation", [py, str(BENCHMARKS_DIR / "test_solidity_security.py")]),
+            ("Security: Solidity 16/16 (V00-V15) Yul, Quorum & Revoke", [py, str(BENCHMARKS_DIR / "test_solidity_security.py")]),
             ("Attack Lab: 9/9 Py-EVM & Fail-Closed Review", [py, str(BENCHMARKS_DIR / "test_attack_lab_real.py")]),
             ("Gas Benchmark: Py-EVM 4-Way & Quorum Overhead", [py, str(BENCHMARKS_DIR / "benchmark_gas.py")]),
             ("Reports Sync: Unified Markdown, LaTeX & JSON", [py, str(BENCHMARKS_DIR / "run_cross_dataset_eval.py"), "--reports-only"]),

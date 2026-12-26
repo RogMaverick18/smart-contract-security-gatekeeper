@@ -1,5 +1,6 @@
 # Hybrid CAL-CSNet -> Slither Oracle Pareto Frontier (SmartBugs-Curated, N=143)
 
+- **Base Model Regime (Explicit per Exp 3 Regime Law):** SmartBugs routing rows (`cal_csnet_only` and `hybrid_*`) use Protocol B small-sample regime winner **`A4b` (`CAL-CSNet (Platt, tau*)`, cost-sensitive)** because 6/8 SmartBugs classes have `<=10` mean train positives/fold; unweighted canonical **`cal_csnet_a1b_only` (`A1b`)** is listed explicitly alongside it for zero hidden switching.
 - **All-7-Class Routing (`hybrid_*`):** `MANUAL_REVIEW -> Slither` when `|p - tau*| <= delta` on any Slither-supported class (excludes `Front_Running`).
 - **Class-Targeted Syntactic Routing (`hybrid_syntactic_*`):** `MANUAL_REVIEW -> Slither` ONLY on Slither's high-precision syntactic classes (`Reentrancy`, `Unchecked_Low_Level_Calls`, `Time_Manipulation`), exposing sub-50% escalation knees.
 - **Latency Calibration:** ML-only median = `17.218 ms`, Slither median (`n=140`) = `1266.2 ms`.
@@ -7,6 +8,7 @@
 | Policy | `delta` | Esc. Contracts (%) | Mean Latency (ms, Formula) | Mean Latency (ms, Measured) | Macro-F1 (%) | Macro-Prec (%) | Macro-Rec (%) | Macro-MCC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `slither_only` | -- | 100.0% | 1266.2 | 1383.2 | 35.13 +/- 0.00% | 29.70% | 49.71% | 0.3175 |
+| `cal_csnet_a1b_only` | 0.00 | 0.0% | 17.2 | 17.2 | 38.87 +/- 1.96% | 37.58% | 51.90% | 0.3279 |
 | `cal_csnet_only` | 0.00 | 0.0% | 17.2 | 17.2 | 40.60 +/- 3.29% | 38.35% | 56.76% | 0.3501 |
 | `hybrid_or_merge` | 0.005 | 13.8% | 191.4 | 206.4 | 40.64 +/- 3.16% | 38.34% | 56.89% | 0.3505 |
 | `hybrid_defer_slither` | 0.005 | 13.8% | 191.4 | 206.4 | 41.26 +/- 3.52% | 38.90% | 56.89% | 0.3584 |

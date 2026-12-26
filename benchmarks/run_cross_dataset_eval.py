@@ -1306,6 +1306,10 @@ def run_protocol_b(
                 assert len(set(tr_idx) & set(val_idx)) == 0
                 assert len(set(tr_idx) & set(te_idx)) == 0
                 assert len(set(val_idx) & set(te_idx)) == 0
+                g_arr = meta_df["contract_group"].astype(str).values
+                assert len(set(g_arr[tr_idx]) & set(g_arr[val_idx])) == 0
+                assert len(set(g_arr[tr_idx]) & set(g_arr[te_idx])) == 0
+                assert len(set(g_arr[val_idx]) & set(g_arr[te_idx])) == 0
 
                 scaler = StandardScaler()
                 X_tr = np.clip(np.nan_to_num(scaler.fit_transform(X_raw[tr_idx]), nan=0.0, posinf=10.0, neginf=-10.0), -10.0, 10.0)
@@ -1822,6 +1826,46 @@ def run_hybrid_oracle_pareto(
         }
     )
 
+    # Baseline 2 (Transparency Reference): Protocol B Unweighted A1b (no escalation)
+    a1b_override_row: Optional[Dict[str, Any]] = None
+    pb_sum_path = out_dir / "protocol_b_summary.csv"
+    if pb_sum_path.exists():
+        try:
+            pb_df = pd.read_csv(pb_sum_path)
+            a1b_row = pb_df[
+                (pb_df["task_id"] == "smartbugs_curated")
+                & (pb_df["model"] == "CAL-CSNet (Unweighted, Platt + tau*)")
+            ]
+            if not a1b_row.empty:
+                r1 = a1b_row.iloc[0]
+                a1b_override_row = {
+                    "policy": "cal_csnet_a1b_only",
+                    "delta": 0.0,
+                    "num_seeds": int(r1["num_seeds"]),
+                    "escalation_rate_contract_pct_mean": 0.0,
+                    "escalation_rate_contract_pct_std": 0.0,
+                    "escalation_rate_cell_pct_mean": 0.0,
+                    "escalation_rate_cell_pct_std": 0.0,
+                    "mean_cloud_latency_ms_mean": float(ml_median_ms),
+                    "mean_cloud_latency_ms_std": 0.0,
+                    "mean_formula_latency_ms_mean": float(ml_median_ms),
+                    "mean_formula_latency_ms_std": 0.0,
+                    "macro_f1_mean": float(r1["macro_f1_mean"]),
+                    "macro_f1_std": float(r1["macro_f1_std"]),
+                    "macro_precision_mean": float(r1["macro_precision_mean"]),
+                    "macro_precision_std": float(r1["macro_precision_std"]),
+                    "macro_recall_mean": float(r1["macro_recall_mean"]),
+                    "macro_recall_std": float(r1["macro_recall_std"]),
+                    "macro_specificity_mean": float(r1["macro_specificity_mean"]),
+                    "macro_specificity_std": float(r1["macro_specificity_std"]),
+                    "macro_balanced_accuracy_mean": float(r1["macro_balanced_accuracy_mean"]),
+                    "macro_balanced_accuracy_std": float(r1["macro_balanced_accuracy_std"]),
+                    "macro_mcc_mean": float(r1["macro_mcc_mean"]),
+                    "macro_mcc_std": float(r1["macro_mcc_std"]),
+                }
+        except Exception:
+            pass
+
     for seed in seeds_sorted:
         oof_p = smartbugs_oof_by_seed[seed]["oof_probs"]
         oof_pred = smartbugs_oof_by_seed[seed]["oof_preds"]
@@ -1903,6 +1947,9 @@ def run_hybrid_oracle_pareto(
             row[f"{col}_std"] = float(grp[col].std(ddof=0))
         summary_rows.append(row)
 
+    if a1b_override_row is not None:
+        summary_rows.insert(1, a1b_override_row)
+
     df_pareto = pd.DataFrame(summary_rows)
     df_pareto.to_csv(out_dir / "hybrid_oracle_pareto.csv", index=False)
 
@@ -1910,6 +1957,7 @@ def run_hybrid_oracle_pareto(
     md_lines = [
         "# Hybrid CAL-CSNet -> Slither Oracle Pareto Frontier (SmartBugs-Curated, N=143)",
         "",
+        "- **Base Model Regime (Explicit per Exp 3 Regime Law):** SmartBugs routing rows (`cal_csnet_only` and `hybrid_*`) use Protocol B small-sample regime winner **`A4b` (`CAL-CSNet (Platt, tau*)`, cost-sensitive)** because 6/8 SmartBugs classes have `<=10` mean train positives/fold; unweighted canonical **`cal_csnet_a1b_only` (`A1b`)** is listed explicitly alongside it for zero hidden switching.",
         "- **All-7-Class Routing (`hybrid_*`):** `MANUAL_REVIEW -> Slither` when `|p - tau*| <= delta` on any Slither-supported class (excludes `Front_Running`).",
         "- **Class-Targeted Syntactic Routing (`hybrid_syntactic_*`):** `MANUAL_REVIEW -> Slither` ONLY on Slither's high-precision syntactic classes (`Reentrancy`, `Unchecked_Low_Level_Calls`, `Time_Manipulation`), exposing sub-50% escalation knees.",
         f"- **Latency Calibration:** ML-only median = `{ml_median_ms:.3f} ms`, Slither median (`n=140`) = `{slither_median_ms:.1f} ms`.",
@@ -2286,7 +2334,7 @@ def generate_reports(
         "- **0-Negative Isolation:** Single-class all-positive subsets (`VeriSmart Access_Control` `104/0`, `ESC Time_Manipulation` `11/0`, and `6/7` `NSSC` classes) are isolated into a dedicated **Recall-Only Sensitivity** table so 0-negative classes never artificially force 100% precision or inflate Macro-Precision/F1."
     )
     md.append(
-        f"- **Protocol B Seeds & Calibration Guards:** Multi-seed `StratifiedGroupKFold` / `GroupKFold` over `contract_group` across seeds `{list(seeds)}`. `StandardScaler` and base models are fit strictly on `train_sub`; `Isotonic`, `Platt / Logistic`, `Temperature Scaling`, and `tau*` are fit strictly on `val_sub`; test folds remain completely unseen."
+        f"- **Protocol B Seeds & Calibration Guards:** Multi-seed `StratifiedGroupKFold` / `GroupKFold` over SHA-256-merged `contract_group` (`49` unique SolidiFI base groups across `400` files; `4` duplicate VeriSmart CVE pairs merged, all `Arithmetic: None`) across seeds `{list(seeds)}`. `StandardScaler` and base models are fit strictly on `train_sub`; `Isotonic`, `Platt / Logistic`, `Temperature Scaling`, and `tau*` are fit strictly on `val_sub`; test folds remain completely unseen."
     )
     md.append("")
     md.append("### Compilation Summary Across External Benchmarks")
@@ -2646,7 +2694,7 @@ def generate_reports(
         md.append(f"### 5.4 Blind Spot A1: Adversarial Semantics-Preserving Evasion Robustness (`N={int(evasion_data['corpus_size'])}` Contracts)")
         md.append("")
         if has_sel:
-            md.append("| Transform | Compiled | CAL Block / Evasion | Selective (`MANUAL_REVIEW` Esc.) Block / Evasion | Full 2-Tier (`OR`) Block / Evasion |")
+            md.append("| Transform | Compiled | CAL Block / Evasion | Selective Uncertainty-Band Esc. Block / Evasion | Full 2-Tier (`OR`) Block / Evasion |")
             md.append("| :--- | :---: | ---: | ---: | ---: |")
             for r in ev_sum:
                 md.append(
@@ -2655,6 +2703,10 @@ def generate_reports(
                     f"({r['selective_slither_rate_pct']:.1f}% Slither) {r['selective_block_rate_pct']:.2f}% / {r['selective_evasion_rate_pct']:.2f}% ({int(r['selective_evaded_count'])}/{int(r['selective_initially_blocked'])}) | "
                     f"{r['hybrid_block_rate_pct']:.2f}% / {r['hybrid_evasion_rate_pct']:.2f}% ({int(r['hybrid_evaded_count'])}/{int(r['hybrid_initially_blocked'])}) |"
                 )
+            md.append("")
+            md.append(
+                "- **Selective Uncertainty-Band Trigger Rule:** Calls isolated Slither when `tier == \"MANUAL_REVIEW\"` (`max_ratio >= 0.70`) or `tier == \"ALLOW\"` with `max_ratio >= 0.50` or `min_tau_dist <= 0.15`."
+            )
         else:
             md.append("| Transform | Compiled | CAL-CSNet Block (%) | CAL-CSNet Evasion (%) | Hybrid Block (%) | Hybrid Evasion (%) |")
             md.append("| :--- | :---: | ---: | ---: | ---: | ---: |")
@@ -3222,7 +3274,7 @@ def generate_reports(
         tex.append("% --- Table D2: Hybrid CAL-CSNet -> Slither Oracle Pareto Frontier (Addition #2) ---")
         tex.append("\\begin{table}[t]")
         tex.append("\\centering")
-        tex.append("\\caption{Hybrid CAL-CSNet $\\rightarrow$ Slither Oracle Pareto Frontier on SmartBugs-Curated ($N=143$)}")
+        tex.append("\\caption{Hybrid CAL-CSNet $\\rightarrow$ Slither Oracle Pareto Frontier on SmartBugs-Curated ($N=143$; Routing Rows Use Small-Sample Regime Winner \\texttt{A4b}, with Unweighted \\texttt{A1b} Shown Alongside)}")
         tex.append("\\label{tab:hybrid_pareto}")
         tex.append("\\resizebox{0.96\\textwidth}{!}{%")
         tex.append("\\begin{tabular}{lccccccc}")
@@ -3332,13 +3384,13 @@ def generate_reports(
         tex.append("% --- Table H: Blind Spot A1 Adversarial Semantics-Preserving Evasion ---")
         tex.append("\\begin{table}[t]")
         tex.append("\\centering")
-        tex.append(f"\\caption{{Blind Spot A1 Adversarial Semantics-Preserving Evasion Across $N={int(evasion_data['corpus_size'])}$ Vulnerable Contracts}}")
+        tex.append(f"\\caption{{Blind Spot A1 Adversarial Semantics-Preserving Evasion Across $N={int(evasion_data['corpus_size'])}$ Vulnerable Contracts (Selective = Uncertainty-Band Escalation: \\texttt{{MANUAL\\_REVIEW}} or \\texttt{{ALLOW}} w/ \\texttt{{max\\_ratio}}$\\ge 0.50$ or \\texttt{{min\\_tau\\_dist}}$\\le 0.15$)}}")
         tex.append("\\label{tab:adversarial_evasion}")
         tex.append("\\resizebox{0.96\\textwidth}{!}{%")
         if has_sel:
             tex.append("\\begin{tabular}{lccccccc}")
             tex.append("\\toprule")
-            tex.append("\\textbf{Transform} & \\textbf{Comp.} & \\textbf{CAL Blk/Ev.} & \\textbf{Sel. Esc (\\%)} & \\textbf{Sel. Blk/Ev.} & \\textbf{Full 2-Tier Blk} & \\textbf{Full 2-Tier Ev.} \\\\")
+            tex.append("\\textbf{Transform} & \\textbf{Comp.} & \\textbf{CAL Blk/Ev.} & \\textbf{Unc. Esc (\\%)} & \\textbf{Unc. Blk/Ev.} & \\textbf{Full 2-Tier Blk} & \\textbf{Full 2-Tier Ev.} \\\\")
             tex.append("\\midrule")
             for r in ev_sum:
                 t_tex = str(r["transform"]).replace("_", "\\_")
